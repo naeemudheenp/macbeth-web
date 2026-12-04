@@ -8,8 +8,8 @@ import DemoModal, { BookDemoButton } from "@/components/BookDemo";
  * /compare — bckup against the kinds of tools photographers use today.
  * Compares product *categories*, not individual products, and only on things
  * bckup really does. Guest selfie search and second copies (two drives + the
- * 50 GB cloud copy) were added 2026-11-21 once built. Pricing lives on the
- * home page (2026-11-22); "no storage plan" became "no fee per drive" then,
+ * 50 GB cloud copy) were added 2026-11-21 once built. Pricing was on the
+ * home page from 2026-11-22 to 2026-12-04; "no storage plan" became "no fee per drive" then,
  * since the cloud is now a paid allowance. Research behind it: 2026-11-21.
  */
 export const metadata: Metadata = {
