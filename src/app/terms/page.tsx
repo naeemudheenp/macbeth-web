@@ -20,7 +20,7 @@ export default function TermsPage() {
       <h2>Your account</h2>
       <ul>
         <li>We set up your account for you. Keep your password to yourself; you are responsible for what is done with it.</li>
-        <li>Tell us straight away at <a href="mailto:hello@bckup.net">hello@bckup.net</a> if you think someone else has used it.</li>
+        <li>Tell us straight away at <a href="mailto:support@bckup.net">support@bckup.net</a> if you think someone else has used it.</li>
       </ul>
 
       <h2>Your photos are yours</h2>

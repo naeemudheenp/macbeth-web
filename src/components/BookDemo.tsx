@@ -107,7 +107,7 @@ export default function DemoModal() {
       setStatus("ok");
     } catch {
       setStatus("err");
-      setError("Couldn't reach us. Check your connection, or write to hello@bckup.net.");
+      setError("Couldn't reach us. Check your connection, or write to support@bckup.net.");
     }
   }
 

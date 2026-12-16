@@ -8,7 +8,7 @@ export default function SiteFooter() {
       <div className="site-footer-links">
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
-        <a href="mailto:hello@bckup.net">hello@bckup.net</a>
+        <a href="mailto:support@bckup.net">support@bckup.net</a>
       </div>
     </footer>
   );

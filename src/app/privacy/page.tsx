@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       <p>
         bckup keeps photographers&apos; photos safe and lets them share galleries with their clients. This page
         explains, in plain words, what we store, where, for how long and who can see it. If anything here is unclear,
-        write to <a href="mailto:hello@bckup.net">hello@bckup.net</a>.
+        write to <a href="mailto:support@bckup.net">support@bckup.net</a>.
       </p>
 
       <h2>Who this covers</h2>
@@ -121,7 +121,7 @@ export default function PrivacyPage() {
       <p>
         You can ask us for a copy of the personal data we hold about you, to correct it, or to delete it. If you are
         in a photographer&apos;s gallery and want a photo of you removed, ask the photographer, or write to us and we
-        will pass it on. Write to <a href="mailto:hello@bckup.net">hello@bckup.net</a>; we reply within 7 days. If
+        will pass it on. Write to <a href="mailto:support@bckup.net">support@bckup.net</a>; we reply within 7 days. If
         you aren&apos;t satisfied with our answer, you can complain to the Data Protection Board of India.
       </p>
 
