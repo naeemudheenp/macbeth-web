@@ -23,13 +23,13 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "bckup — a box for your drives, a studio for your work",
+  title: "bckup — the platform for professional photographers",
   description:
-    "bckup is a studio for your photography — search, client galleries, automations and Wi‑Fi camera import — in the cloud, or with a box for your own hard drives. Your photos, no lock‑in.",
+    "bckup runs everything after the shutter: live event galleries, client sharing, guest photo search and WhatsApp updates, with every original kept on drives you own.",
   openGraph: {
-    title: "bckup — a box for your drives, a studio for your work",
+    title: "bckup — the platform for professional photographers",
     description:
-      "Plug in your drives, join your Wi‑Fi, done. Add a drive when it fills up — no fee for it — and your photos are always yours.",
+      "Live event galleries, client sharing and guest photo search in one place, with your archive on drives you own.",
     type: "website",
   },
 };

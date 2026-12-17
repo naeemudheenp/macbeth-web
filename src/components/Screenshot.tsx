@@ -7,13 +7,13 @@ import Image from "next/image";
 export default function Screenshot({
   src,
   alt,
-  priority = false,
+  preload = false,
   width = 2400,
   height = 1500,
 }: {
   src: string;
   alt: string;
-  priority?: boolean;
+  preload?: boolean;
   /** Pixel size of the source image. */
   width?: number;
   height?: number;
@@ -31,7 +31,7 @@ export default function Screenshot({
         width={width}
         height={height}
         sizes="(max-width: 900px) 100vw, 1150px"
-        priority={priority}
+        preload={preload}
       />
     </figure>
   );
