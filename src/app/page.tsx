@@ -1,287 +1,150 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import DemoModal, { BookDemoButton } from "@/components/BookDemo";
-import BoxDemo from "@/components/BoxDemo";
 import BoxProduct from "@/components/BoxProduct";
 import Screenshot from "@/components/Screenshot";
-import AlbumsDemo from "@/components/AlbumsDemo";
-import AutomationFlow from "@/components/AutomationFlow";
-import ScrollReveal from "@/components/ScrollReveal";
 
 /**
- * Ported from the Claude Design file "bckup — a conversation with
- * photographers". The page reads as a chat: bckup asks, the photographer
- * answers, and each answer is met with a live demo or a real screenshot of
- * bckup Studio (public/screens/, captured from the local dev stack). The closing CTA is
- * "Book a demo" — a modal that takes a mobile number (POST {Core}/api/public/demo-requests).
- * Launch onboarding is manual: we call, demo, then create the account and link the box.
- * Pricing removed from the site (2026-12-16, the user): prices are given on the
- * demo call — see docs/PRD.md "Plans". Second copies, the 50 GB cloud
- * copy and guest "Find my photos" were added 2026-11-21 — the cloud copy
- * (relay → B2) was announced here before its bucket was live, at the user's call.
+ * Home page, rebuilt 2026-12-17 for the new positioning: bckup is a
+ * management platform for professional photographers, not a storage box.
+ * Order: platform hero → Events and live galleries → client sharing and guest
+ * "Find my photos" → your archive on drives you own (the Box) → Book a demo.
+ * No pricing on the site (the user, 2026-12-16 and 2026-12-17): prices are
+ * given on the demo call. The cloud copy is on Oracle Object Storage in
+ * Mumbai (moved from Backblaze B2 on 2026-11-26); Studio is a web app at
+ * app.bckup.net and does not run on the Box.
  */
 export default function Home() {
   return (
     <div className="page">
       <SiteHeader />
-      <ScrollReveal />
 
       {/* ── hero ─────────────────────────────────────────────────────── */}
-      <section id="top" className="hero">
-        <p className="eyebrow">A short conversation with a photographer</p>
-        <h1 className="display">
-          We know you&apos;re awesome at the photos.
-          <br />
-          <Mark>Let&apos;s talk about everything after.</Mark>
+      <section id="top" className="h-hero">
+        <p className="h-eyebrow">For wedding and event photographers</p>
+        <h1 className="display h-title">
+          Your photography business, in one calm place.
         </h1>
-        <p className="lede">
-          bckup is a studio for your work — in the cloud, or with a box for
-          your own drives. Scroll — we&apos;ll ask, you answer.
+        <p className="h-lede">
+          bckup runs everything after the shutter: live event galleries,
+          client sharing, guest photo search, and an archive that stays on
+          drives you own.
         </p>
-        <div className="hero-actions">
+        <div className="h-actions">
           <BookDemoButton source="hero" className="btn btn-dark btn-lg" />
-          <a href="#chat" className="btn btn-ghost btn-lg">
-            Start the conversation
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
+          <a href="#events" className="btn btn-ghost btn-lg">
+            See how it works
           </a>
         </div>
-      </section>
-
-      {/* ── chat: hardware ───────────────────────────────────────────── */}
-      <section id="chat" className="chat">
-        <Ask>Quick question. Where do all your photos actually live right now?</Ask>
-        <You>
-          Honestly? A pile of hard drives, my laptop, and a cloud plan I keep
-          upgrading. It&apos;s a mess.
-        </You>
-
-        <Ask
-          id="box"
-          extra={
-            <>
-              <figure className="product-stage">
-                <BoxProduct className="product-svg" />
-                <figcaption>
-                  <span className="product-name">The Box</span>
-                  <span className="muted">Thin enough to sit anywhere. Plug in the drives you already own.</span>
-                </figcaption>
-              </figure>
-              <p className="body-lg">
-                Setup feels like pairing Bluetooth headphones. No IT degree, no
-                terminal, no manual.
-              </p>
-              <div className="steps">
-                <Step n="01" title="Connect your drives" icon={<IconDrive />}>
-                  The ones you already own. Plug them into the Box.
-                </Step>
-                <Step n="02" title="Join your Wi‑Fi" icon={<IconWifi />}>
-                  Tap once on your phone, like pairing a headset.
-                </Step>
-                <Step n="03" title="You're backed up" icon={<IconCheck />}>
-                  Every shoot, in one place, reachable from anywhere.
-                </Step>
-              </div>
-            </>
-          }
-        >
-          Then meet <Mark>the Box.</Mark> Plug your drives in, join your Wi‑Fi,
-          done.
-        </Ask>
-
-        <You>
-          Okay, nice. But what happens when it fills up? That&apos;s always
-          where they get you.
-        </You>
-        <Ask extra={<BoxDemo />}>
-          You just add another hard drive. <Mark>No fee for it.</Mark> You own
-          it.
-        </Ask>
-
-        <You>And if a drive dies on me? That&apos;s my nightmare.</You>
-        <Ask
-          extra={
-            <p className="body-lg">
-              Every upload from Studio also gets a <Mark>cloud copy</Mark> on
-              Backblaze B2: 50&nbsp;GB on every plan, 100&nbsp;GB if you need it. Your latest work is safe
-              before it even reaches the Box, and client galleries keep opening
-              while the Box is off.
-            </p>
-          }
-        >
-          New photos and your favourites live on <Mark>two drives at once.</Mark>{" "}
-          Plug in a second one and it starts by itself.
-        </Ask>
-
-        <You>And if I ever want to leave?</You>
-        <Ask>
-          Unplug your drives and walk. <Mark>No lock‑in. Always yours.</Mark>
-        </Ask>
-
-        {/* Cloud-only accounts (2026-11-22, the user): no box, no drives. */}
-        <You>
-          Hmm. What if I don&apos;t want any hardware at all? Just upload and
-          go?
-        </You>
-        <Ask
-          id="cloud"
-          extra={
-            <p className="body-lg">
-              Sign in from any browser and upload — your work lives in the
-              cloud, <Mark>50&nbsp;GB or 100&nbsp;GB</Mark>, and nothing is ever
-              cleared out to make room. When your archive outgrows it, add a Box
-              and keep every shoot on drives you own.
-            </p>
-          }
-        >
-          Then skip the Box. <Mark>bckup works in the cloud too.</Mark>
-        </Ask>
-      </section>
-
-      {/* ── interlude ────────────────────────────────────────────────── */}
-      <section className="interlude">
-        <div className="interlude-inner">
-          <h2 className="display">
-            Storage, sorted.
-            <br />
-            <Mark>Now the software.</Mark>
-          </h2>
-          <p className="body-lg">
-            bckup Studio runs on your Box. Search, galleries, client sharing,
-            automation and camera import — in one modern app.
-          </p>
+        <div className="h-hero-shot">
+          <Screenshot
+            src="/screens/studio-library.jpg"
+            alt="bckup Studio in the browser: albums down the side and every photo in a grid"
+            preload
+          />
         </div>
-        <Screenshot
-          src="/screens/studio-library.jpg"
-          alt="bckup Studio library: albums down the side and every photo on the drive in a grid"
-          priority
+        <ul className="h-facts" aria-label="At a glance">
+          <li>
+            <strong>Works in any browser</strong>
+            <span>Nothing to install. Sign in at app.bckup.net.</span>
+          </li>
+          <li>
+            <strong>Live while you shoot</strong>
+            <span>Guests see new photos within seconds.</span>
+          </li>
+          <li>
+            <strong>Always yours</strong>
+            <span>Every original, on drives you own.</span>
+          </li>
+        </ul>
+      </section>
+
+      {/* ── events ───────────────────────────────────────────────────── */}
+      <Feature
+        id="events"
+        kicker="Events"
+        title="Every event gets one link."
+        visual={
+          <Screenshot
+            src="/screens/studio-gallery-wedding.jpg"
+            alt="A published event gallery with a cover photo, studio name, couple's names and date, with QR code and slideshow buttons"
+          />
+        }
+      >
+        <p>
+          Create the event once. Your camera sends each frame as you shoot, and
+          the gallery fills up while the day is still happening.
+        </p>
+        <Points
+          items={[
+            ["A public link for guests", "and a private one for the family."],
+            ["WhatsApp updates", "so guests hear about new photos without asking."],
+            ["Your branding", "on every gallery, with a QR code for the venue."],
+          ]}
         />
-      </section>
+      </Feature>
 
-      {/* ── chat: studio ─────────────────────────────────────────────── */}
-      <section id="studio" className="chat">
-        <You>
-          Finding one shot from a wedding three years ago takes me twenty
-          minutes of folder digging.
-        </You>
-        <Ask
-          extra={
-            <Screenshot
-              src="/screens/studio-cmdk.jpg"
-              alt="The ⌘K command palette in bckup Studio with quick actions and navigation"
-            />
-          }
-        >
-          Press <span className="kbd kbd-lg">⌘K</span> and type. Search,
-          upload, everything — from one bar.
-        </Ask>
+      {/* ── clients and guests ───────────────────────────────────────── */}
+      <Feature
+        id="sharing"
+        kicker="Clients and guests"
+        title="From first look to final album."
+        flip
+        visual={<FlowCard />}
+      >
+        <p>
+          Upload once. The couple hearts their favourites, you edit, and the
+          finals go into the same album. The link they already have simply
+          updates.
+        </p>
+        <Points
+          items={[
+            [
+              "Find my photos",
+              "lets a guest take a quick selfie and see only the shots they are in.",
+            ],
+            [
+              "Private by design",
+              "the selfie is never stored, and the face pattern is deleted two days after the last search.",
+            ],
+          ]}
+        />
+      </Feature>
 
-        <You>And clients? They always want to pick favorites and leave notes.</You>
-        <Ask
-          extra={
-            <Screenshot
-              src="/screens/studio-gallery-wedding.jpg"
-              alt="A published client gallery in the Wedding template: cover photo, Studio Lumen, Mehta wedding, 14 September 2026, with QR code and Slideshow buttons"
-            />
-          }
-        >
-          Publish a <Mark>client gallery</Mark> with one link. Slideshow,
-          QR code and client favorites — all built in.
-        </Ask>
+      {/* ── archive ──────────────────────────────────────────────────── */}
+      <Feature
+        id="archive"
+        kicker="Your archive"
+        title="Every original, on drives you own."
+        visual={
+          <figure className="h-box">
+            <BoxProduct className="h-box-svg" />
+            <figcaption>The bckup Box</figcaption>
+          </figure>
+        }
+      >
+        <p>
+          The bckup Box sits in your studio and keeps every photo on your own
+          hard drives. When one fills up, plug in another. There is no fee per
+          drive.
+        </p>
+        <Points
+          items={[
+            ["Two copies", "of new and favourite photos once you add a second drive."],
+            ["A cloud copy", "of recent work in India, so galleries stay fast for guests."],
+            ["No lock-in", "since your drives open on any Mac or PC."],
+          ]}
+        />
+      </Feature>
 
-        <You>
-          After a wedding, every guest messages me asking for the photos
-          they&apos;re in.
-        </You>
-        <Ask
-          extra={
-            <p className="body-lg">
-              The selfie is never stored, and no photo leaves your gallery.
-              bckup keeps only a face pattern, and deletes it two days after
-              the last guest search.
-            </p>
-          }
-        >
-          Turn on <Mark>Find my photos.</Mark> A guest takes a quick selfie
-          and sees just the shots they&apos;re in.
-        </Ask>
-
-        <You>
-          And I file everything by client, then the day — haldi, ceremony,
-          reception. Folders inside folders.
-        </You>
-        <Ask extra={<AlbumsDemo />}>
-          Nest <Mark>albums</Mark> as deep as you like. Then auto-import pulls a
-          whole shoot in by date.
-        </Ask>
-
-        <You>I lose every Sunday to sorting, moving and deleting files.</You>
-        <Ask
-          extra={
-            <AutomationFlow />
-          }
-        >
-          Save a rule once. <Mark>Automations</Mark> find the photos that match
-          — by date or camera — and file them for you.
-        </Ask>
-
-        <You>Last one. Can I skip the card reader?</You>
-        <Ask
-          extra={
-            <>
-              <div className="card camera">
-                <div className="camera-end">
-                  <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#17131f" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
-                    <circle cx="12" cy="13" r="3.5" />
-                  </svg>
-                  <span>Your camera</span>
-                </div>
-                <div className="camera-link">
-                  <span className="dash" />
-                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round">
-                    <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" />
-                    <path d="M12 19.5h.01" />
-                  </svg>
-                  <span className="dash" />
-                </div>
-                <div className="camera-end">
-                  <BoxProduct className="box-mini" title="The bckup Box" />
-                  <span>The Box</span>
-                </div>
-              </div>
-              <p className="body-lg">
-                Every frame lands on your drives while you&apos;re still
-                shooting. Asset management keeps cameras, cards and shoots
-                tracked in Studio.
-              </p>
-            </>
-          }
-        >
-          Connect your camera and back up <Mark>straight over Wi‑Fi.</Mark>
-        </Ask>
-
-      </section>
-
-      {/* ── book-a-demo CTA ──────────────────────────────────────────── */}
-      <section id="demo" className="cta-wrap">
-        <div className="cta">
-          <h2 className="display">
-            So… shall we <Mark>bckup</Mark> your work?
-          </h2>
-          <p className="cta-lede">
-            Your Box, your drives, and bckup Studio — and your photos stay
-            yours. Book a demo and we&apos;ll walk you through it, then set your
-            Box up for you.
-          </p>
-          <div className="cta-actions">
-            <BookDemoButton source="cta" className="btn btn-mark btn-lg" />
-            <a href="#studio" className="btn btn-outline-light">
-              See Studio again
-            </a>
-          </div>
-        </div>
+      {/* ── book a demo ──────────────────────────────────────────────── */}
+      <section id="demo" className="h-cta">
+        <h2 className="display">See bckup at your next event.</h2>
+        <p>
+          Book a short call. We&apos;ll walk you through it, then set up your
+          account and your Box for you.
+        </p>
+        <BookDemoButton source="cta" className="btn btn-light btn-lg" />
       </section>
 
       <DemoModal />
@@ -291,100 +154,62 @@ export default function Home() {
   );
 }
 
-/* ── conversation primitives ───────────────────────────────────────────── */
-
-function Mark({ children }: { children: React.ReactNode }) {
-  return <span className="mark">{children}</span>;
-}
-
-function Ask({
-  children,
-  extra,
+function Feature({
   id,
-}: {
-  children: React.ReactNode;
-  extra?: React.ReactNode;
-  id?: string;
-}) {
-  return (
-    <div className="ask" id={id}>
-      <span aria-hidden="true" className="avatar-b">
-        b
-      </span>
-      <div className="ask-body">
-        <p className="display ask-text">{children}</p>
-        {extra}
-      </div>
-    </div>
-  );
-}
-
-function You({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="you">
-      <span className="you-label">You</span>
-      <p className="you-bubble">{children}</p>
-    </div>
-  );
-}
-
-function Step({
-  n,
+  kicker,
   title,
-  icon,
+  visual,
+  flip = false,
   children,
 }: {
-  n: string;
+  id: string;
+  kicker: string;
   title: string;
-  icon: React.ReactNode;
+  visual: React.ReactNode;
+  flip?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="card step">
-      <span className="step-n">{n}</span>
-      {icon}
-      <strong>{title}</strong>
-      <span className="muted">{children}</span>
-    </div>
+    <section id={id} className={`h-feature${flip ? " is-flipped" : ""}`}>
+      <div className="h-feature-text">
+        <p className="h-eyebrow">{kicker}</p>
+        <h2 className="display">{title}</h2>
+        <div className="h-feature-body">{children}</div>
+      </div>
+      <div className="h-feature-visual">{visual}</div>
+    </section>
   );
 }
 
-/* ── icons ─────────────────────────────────────────────────────────────── */
-
-const line = {
-  width: 28,
-  height: 28,
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "#17131f",
-  strokeWidth: 1.6,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
-};
-
-function IconDrive() {
+function Points({ items }: { items: [string, string][] }) {
   return (
-    <svg {...line}>
-      <rect x="3" y="6" width="18" height="12" rx="2" />
-      <path d="M7 14h.01M11 14h6" />
-    </svg>
+    <ul className="h-points">
+      {items.map(([lead, rest]) => (
+        <li key={lead}>
+          <strong>{lead}</strong> {rest}
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function IconWifi() {
+/** The one-link story as four quiet steps. */
+function FlowCard() {
+  const steps = [
+    ["Upload", "Your shoot, once."],
+    ["Pick", "The couple hearts favourites."],
+    ["Edit", "You work from their picks."],
+    ["Deliver", "Finals land in the same link."],
+  ];
   return (
-    <svg {...line}>
-      <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0" />
-      <path d="M12 19.5h.01" />
-    </svg>
-  );
-}
-
-function IconCheck() {
-  return (
-    <svg {...line}>
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
+    <ol className="h-flow" aria-label="One link, from first look to final album">
+      {steps.map(([name, text], i) => (
+        <li key={name}>
+          <span className="h-flow-n">{String(i + 1).padStart(2, "0")}</span>
+          <strong>{name}</strong>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

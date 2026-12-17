@@ -2,9 +2,9 @@ import Link from "next/link";
 import { BookDemoButton } from "@/components/BookDemo";
 
 /**
- * Top nav from the conversation design. The pill CTA opens the Book a demo
- * modal. "Sign in" goes to bckup Studio for customers we've already set up —
- * shown only when NEXT_PUBLIC_STUDIO_URL is configured.
+ * Top nav. The CTA opens the Book a demo modal. "Sign in" goes to bckup
+ * Studio for customers we've already set up — shown only when
+ * NEXT_PUBLIC_STUDIO_URL is configured.
  */
 const STUDIO = process.env.NEXT_PUBLIC_STUDIO_URL?.replace(/\/+$/, "");
 
@@ -15,9 +15,9 @@ export default function SiteHeader() {
         <span className="brand-name">bckup</span>
       </Link>
       <nav aria-label="Main" className="nav-links">
-        <Link href="/#box">The Box</Link>
-        <Link href="/#studio">bckup Studio</Link>
-        <Link href="/compare">Compare</Link>
+        <Link href="/#events">Events</Link>
+        <Link href="/#sharing">Sharing</Link>
+        <Link href="/#archive">Archive</Link>
         {STUDIO ? <a href={`${STUDIO}/signin`}>Sign in</a> : null}
         <BookDemoButton source="header" className="btn btn-dark" />
       </nav>
