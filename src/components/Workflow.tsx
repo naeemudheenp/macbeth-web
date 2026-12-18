@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 /**
- * "From first frame to final album": a short list of steps on the left and
+ * "You take the pictures. We handle the rest.": a short list of steps on the left and
  * one large photo on the right that changes with the active step. Steps
  * advance on their own every few seconds (not with reduced motion) and on
  * click. The link and numbers are illustrative.

@@ -176,11 +176,11 @@ export default function Home() {
       <section id="workflow" className="lv-panel lv-bento-panel">
         <div className="lv-section-head">
           <h2 className="lv-h2">
-            From first frame
+            You take the pictures.
             <br />
-            <span>to final album.</span>
+            <span>We handle the rest.</span>
           </h2>
-          <p>One link carries each client from the first look to the finished delivery.</p>
+          <p>bckup backs up, shares and delivers every photo, so you can stay behind the camera.</p>
         </div>
         <Workflow />
       </section>
