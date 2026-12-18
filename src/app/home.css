@@ -1,19 +1,19 @@
 /* ============================================================================
-   Home page, warm "darkroom" palette (2026-12-18): paper, sand and
-   espresso with a safelight-red accent; layout from the lavender version. Scoped under .lv so the
-   other pages keep globals.css. Rounded sand panels on a paper-white page,
+   Home page, lavender palette (2026-12-18, the owner's pick over warm and
+   black-and-white). Scoped under .lv so the
+   other pages keep globals.css. Rounded lavender panels on a pale page,
    heavy tight Geist headlines with a grey second line, black pill buttons.
    ========================================================================== */
 
 .lv {
-  --lv-page: #f5f1ea;
-  --lv-ink: #1b1612;
-  --lv-grey: #9a8c7d;
-  --lv-muted: #5b4f44;
-  --lv-line: rgba(27, 22, 18, 0.09);
-  --lv-grad: linear-gradient(180deg, #fbf6ee 0%, #f1e4d1 48%, #ddbf9c 100%);
+  --lv-page: #f3f3f8;
+  --lv-ink: #0e0e14;
+  --lv-grey: #8a8a9c;
+  --lv-muted: #4c4c5c;
+  --lv-line: rgba(14, 14, 20, 0.08);
+  --lv-grad: linear-gradient(180deg, #eef0fd 0%, #dfe2fb 48%, #b9c3f4 100%);
   --lv-radius: 28px;
-  --lv-accent: #c9361b;
+  --lv-accent: #e2492f;
 
   background: var(--lv-page);
   color: var(--lv-ink);
@@ -102,13 +102,13 @@
   color: #ffffff;
 }
 .lv-btn-dark:hover {
-  background: #3a3029;
+  background: #2a2a36;
 }
 
 .lv-btn-light {
   background: #ffffff;
   color: var(--lv-ink);
-  box-shadow: 0 1px 2px rgba(27, 22, 18, 0.06);
+  box-shadow: 0 1px 2px rgba(14, 14, 20, 0.06);
 }
 
 .lv-btn-sm {
@@ -202,8 +202,6 @@
 
 .lv-chrome {
   display: block;
-  /* the render is cool silver; warm it to sit on the sand palette */
-  filter: sepia(0.45) saturate(1.25) hue-rotate(-8deg) brightness(1.02);
   width: 100%;
   height: auto;
   animation: lv-float 9s ease-in-out infinite;
@@ -215,7 +213,7 @@
   height: 26px;
   margin: -40px auto 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(110, 70, 30, 0.28), transparent);
+  background: radial-gradient(closest-side, rgba(60, 70, 150, 0.28), transparent);
   filter: blur(6px);
   animation: lv-shadow 9s ease-in-out infinite;
 }
@@ -266,8 +264,8 @@
   gap: 0;
   padding: clamp(20px, 3vw, 40px);
   border-radius: 20px;
-  background: #1b1612;
-  color: #f5efe6;
+  background: #0e0e14;
+  color: #f3f3f8;
 }
 
 .lv-copies-src {
@@ -276,8 +274,8 @@
   gap: 16px;
   padding: 14px;
   border-radius: 16px;
-  background: #241d18;
-  border: 1px solid #3a2f27;
+  background: #1c1c2a;
+  border: 1px solid #2a2a36;
 }
 
 .lv-copies-thumb {
@@ -287,7 +285,6 @@
   height: 80px;
   border-radius: 8px;
   overflow: hidden;
-  filter: grayscale(1);
 }
 
 .lv-copies strong {
@@ -300,7 +297,7 @@
   display: block;
   margin-top: 4px;
   font-size: 13px;
-  color: #a89a8a;
+  color: #9a9aac;
 }
 
 .lv-copies-lines {
@@ -314,7 +311,7 @@
   right: 0;
   top: 50%;
   height: 1px;
-  background: linear-gradient(90deg, #f0a24a, #5b4f44);
+  background: linear-gradient(90deg, #9b8cff, #4c4c5c);
   transform-origin: left center;
 }
 
@@ -336,16 +333,16 @@
   gap: 14px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: #241d18;
-  border: 1px solid #3a2f27;
+  background: #1c1c2a;
+  border: 1px solid #2a2a36;
 }
 
 .lv-copies-dest .lv-tick {
-  background: #f0a24a;
+  background: #9b8cff;
 }
 
 .lv-copies-dest .lv-tick::after {
-  border-color: #1b1612;
+  border-color: #0e0e14;
 }
 
 .lv-store-grid {
@@ -454,7 +451,7 @@
 
 .lv-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 24px 40px -24px rgba(90, 55, 20, 0.4);
+  box-shadow: 0 24px 40px -24px rgba(30, 40, 120, 0.45);
 }
 
 .lv-card-white {
@@ -462,7 +459,7 @@
 }
 
 .lv-card-dark {
-  background: #1b1612;
+  background: #0e0e14;
   color: #ffffff;
 }
 
@@ -497,7 +494,7 @@
 }
 
 .lv-card-dark .lv-card-k {
-  color: #a89a8a;
+  color: #9a9aac;
 }
 
 .lv-big {
@@ -511,7 +508,7 @@
   margin: 10px 0;
   height: 6px;
   border-radius: 999px;
-  background: #efe7dc;
+  background: #e8e9f6;
   overflow: hidden;
 }
 
@@ -539,7 +536,7 @@
 .lv-card-sub {
   margin-top: 6px;
   font-size: 13px;
-  color: #a89a8a;
+  color: #9a9aac;
 }
 
 .lv-timeline {
@@ -558,18 +555,18 @@
   padding: 9px 12px;
   border-radius: 10px;
   font-size: 14px;
-  color: #e2d8cc;
+  color: #d4d4e0;
 }
 
 .lv-timeline time {
   font-size: 12px;
-  color: #8c7f71;
+  color: #7c7c8e;
   font-variant-numeric: tabular-nums;
 }
 
 .lv-timeline span {
   font-size: 12px;
-  color: #8c7f71;
+  color: #7c7c8e;
 }
 
 .lv-timeline li.is-now {
@@ -651,7 +648,7 @@
   overflow: hidden;
   cursor: ew-resize;
   touch-action: pan-y;
-  box-shadow: 0 40px 80px -40px rgba(90, 55, 20, 0.5);
+  box-shadow: 0 40px 80px -40px rgba(30, 40, 120, 0.55);
 }
 
 .fg-photo {
@@ -685,7 +682,7 @@
     rgba(255, 255, 255, 0.28) 0%,
     rgba(255, 255, 255, 0.04) 30%,
     rgba(0, 0, 0, 0) 60%,
-    rgba(50, 25, 10, 0.22) 100%
+    rgba(10, 20, 60, 0.22) 100%
   );
 }
 
@@ -776,7 +773,7 @@
   height: 12px;
   border-radius: 999px;
   background: var(--lv-grad);
-  box-shadow: inset 0 0 0 1px rgba(27, 22, 18, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(14, 14, 20, 0.2);
 }
 
 /* ── footer ────────────────────────────────────────────────────────────── */
@@ -1018,7 +1015,7 @@
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: #efe7dc;
+  background: #e8e9f6;
   outline: none;
   cursor: pointer;
 }
@@ -1030,7 +1027,7 @@
   border-radius: 999px;
   background: var(--lv-ink);
   border: 4px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(27, 22, 18, 0.35);
+  box-shadow: 0 1px 4px rgba(14, 14, 20, 0.35);
 }
 
 .calc input[type="range"]::-moz-range-thumb {
@@ -1039,18 +1036,18 @@
   border-radius: 999px;
   background: var(--lv-ink);
   border: 4px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(27, 22, 18, 0.35);
+  box-shadow: 0 1px 4px rgba(14, 14, 20, 0.35);
 }
 
 .calc input[type="range"]:focus-visible {
-  box-shadow: 0 0 0 3px rgba(201, 54, 27, 0.35);
+  box-shadow: 0 0 0 3px rgba(80, 90, 200, 0.35);
 }
 
 .calc-seg {
   display: inline-flex;
   padding: 4px;
   border-radius: 999px;
-  background: #f3ebe0;
+  background: #eef0fd;
   align-self: flex-start;
 }
 
@@ -1113,7 +1110,7 @@
 .calc-track {
   height: 14px;
   border-radius: 999px;
-  background: #f3ede5;
+  background: #f0f1f8;
   overflow: hidden;
 }
 
@@ -1125,11 +1122,11 @@
 }
 
 .calc-track i.is-cloud {
-  background: linear-gradient(90deg, #e8a184, var(--lv-accent));
+  background: linear-gradient(90deg, #f0a08f, var(--lv-accent));
 }
 
 .calc-track i.is-own {
-  background: linear-gradient(90deg, #6b5a4a, #1b1612);
+  background: linear-gradient(90deg, #8f9be8, #0e0e14);
   min-width: 14px;
 }
 
@@ -1177,8 +1174,8 @@
 
 .bb-box {
   background:
-    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(240, 162, 74, 0.18), transparent 70%),
-    linear-gradient(180deg, #241d18 0%, #16110e 100%);
+    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(155, 140, 255, 0.18), transparent 70%),
+    linear-gradient(180deg, #1c1c2a 0%, #0e0e14 100%);
 }
 
 .bb-box .lv-box-stage {
@@ -1191,15 +1188,15 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #cfc3b5;
+  color: #c4c6dc;
 }
 
 .lv-bb-status i {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #f0a24a;
-  box-shadow: 0 0 0 4px rgba(240, 162, 74, 0.25);
+  background: #9b8cff;
+  box-shadow: 0 0 0 4px rgba(155, 140, 255, 0.25);
 }
 
 .lv .lv-bb-text {
@@ -1219,13 +1216,13 @@
 }
 
 .lv-card-accent {
-  background: var(--lv-accent);
-  color: #fff6ee;
+  background: #3b46a8;
+  color: #ffffff;
 }
 
 .lv-card-accent .lv-card-k,
 .lv .lv-card-accent .lv-bb-text {
-  color: rgba(255, 246, 238, 0.78);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .lv-drives {
@@ -1264,7 +1261,7 @@
   justify-content: space-between;
   padding: 10px 10px 10px 16px;
   border-radius: 999px;
-  background: #f5efe6;
+  background: #f3f3f8;
   font-size: 14px;
   font-weight: 500;
 }
@@ -1288,7 +1285,7 @@
   width: 70%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(240, 162, 74, 0.35), transparent);
+  background: radial-gradient(closest-side, rgba(155, 140, 255, 0.35), transparent);
   filter: blur(20px);
 }
 
