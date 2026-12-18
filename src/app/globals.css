@@ -20,9 +20,9 @@
   --mark: #9b6bff;
   --forest: #221838;
   --warn: #c2410c;
-  --display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --mono: var(--font-code), ui-monospace, monospace;
+  --display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @theme inline {

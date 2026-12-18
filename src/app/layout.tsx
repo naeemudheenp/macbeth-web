@@ -1,22 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 /**
- * Geist for display and body, Geist Mono for labels. Bricolage Grotesque was
- * dropped 2026-12-18: the new design doesn't use it, and its Google Fonts
- * fetch failed a production build on Vercel.
+ * Geist for display and body, Geist Mono for labels, served from the `geist`
+ * package (local files). Google-hosted fonts were dropped 2026-12-18: their
+ * download failed two production builds on Vercel.
  */
-const sans = Geist({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-});
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-code",
-});
 
 export const metadata: Metadata = {
   title: "bckup — photography studio management",
@@ -42,7 +33,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body>{children}</body>
     </html>
