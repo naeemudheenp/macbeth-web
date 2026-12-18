@@ -20,7 +20,7 @@
   --mark: #9b6bff;
   --forest: #221838;
   --warn: #c2410c;
-  --display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --mono: var(--font-code), ui-monospace, monospace;
 }

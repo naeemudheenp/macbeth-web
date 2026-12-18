@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 /**
- * Type from the "bckup — a conversation with photographers" design file:
- * Bricolage Grotesque for display, Geist for body, Geist Mono for labels.
+ * Geist for display and body, Geist Mono for labels. Bricolage Grotesque was
+ * dropped 2026-12-18: the new design doesn't use it, and its Google Fonts
+ * fetch failed a production build on Vercel.
  */
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-display",
-});
 const sans = Geist({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -46,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`${sans.variable} ${mono.variable}`}
     >
       <body>{children}</body>
     </html>
