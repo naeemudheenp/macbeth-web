@@ -3,6 +3,7 @@ import Link from "next/link";
 import DemoModal, { BookDemoButton } from "@/components/BookDemo";
 import BoxProduct from "@/components/BoxProduct";
 import StorageCalculator from "@/components/StorageCalculator";
+import Workflow from "@/components/Workflow";
 import "./home.css";
 
 /**
@@ -59,69 +60,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── the bckup Box, as a bento ─────────────────────────────── */}
-      <section id="box" className="lv-panel lv-boxb-panel">
-        <div className="lv-section-head">
-          <div>
-            <p className="lv-kicker">Our device · The bckup Box</p>
-            <h2 className="lv-h2">
-              Meet the bckup Box.
-              <br />
-              <span>Your studio&apos;s own cloud.</span>
-            </h2>
-          </div>
-          <p>
-            A small box for your studio that turns the hard drives you already
-            own into a private cloud. Every photo from your camera and from
-            Studio lands on your drives, and stays there.
-          </p>
+      {/* ── the bckup Box: a calm product showcase ──────────────────── */}
+      <section id="box" className="lv-panel lv-show">
+        <p className="lv-kicker">Our device</p>
+        <h2 className="lv-show-h">
+          Meet the bckup Box.
+          <br />
+          <span>Your studio&apos;s own cloud.</span>
+        </h2>
+        <p className="lv-show-lede">
+          A small box that turns the hard drives you already own into a
+          private cloud. Every photo from your camera and from Studio lands
+          on your drives, and stays there.
+        </p>
+        <div className="lv-show-stage" aria-hidden="true">
+          <span className="lv-box-glow" />
+          <BoxProduct className="lv-show-box" light="#9b8cff" decorative />
         </div>
-
-        <div className="lv-boxb">
-          <div className="lv-card lv-card-dark bb-box">
-            <p className="lv-card-k">The bckup Box</p>
-            <div className="lv-box-stage" aria-hidden="true">
-              <span className="lv-box-glow" />
-              <BoxProduct className="lv-box-svg" light="#9b8cff" decorative />
-            </div>
-            <p className="lv-bb-status">
-              <i /> Online · photos landing on Drive 2
-            </p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-drv">
-            <p className="lv-card-k">Bring your own drives</p>
-            <ul className="lv-drives" aria-hidden="true">
-              <li>
-                <span>Drive 1</span>
-                <div className="lv-meter"><i style={{ width: "100%" }} /></div>
-                <em>Full · in the drawer, still listed</em>
-              </li>
-              <li>
-                <span>Drive 2</span>
-                <div className="lv-meter"><i style={{ width: "38%" }} /></div>
-                <em>Filling now</em>
-              </li>
-            </ul>
-            <p className="lv-bb-text">Plug in any USB hard drive. When it fills, plug in the next. No fee per drive.</p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-two">
-            <p className="lv-card-k">Two copies</p>
-            <p className="lv-big">×2</p>
-            <p className="lv-bb-text">New and favourite photos are kept on two drives once you add a second.</p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-del">
-            <p className="lv-card-k">Never lose a photo</p>
-            <div className="lv-toggle" aria-hidden="true">
-              <span>Delete</span>
-              <b>Off</b>
-            </div>
-            <p className="lv-bb-text">Deleting is switched off on the Box.</p>
-          </div>
-
-        </div>
+        <ul className="lv-show-specs">
+          <li>
+            <strong>Your own drives</strong>
+            Plug in any USB drive. When it fills, add the next.
+          </li>
+          <li>
+            <strong>Two copies</strong>
+            New and favourite photos sit on two drives.
+          </li>
+          <li>
+            <strong>Never lose a photo</strong>
+            Deleting is switched off on the Box.
+          </li>
+        </ul>
       </section>
 
       {/* ── bento ──────────────────────────────────────────────────── */}
@@ -230,65 +199,7 @@ export default function Home() {
           </h2>
           <p>One link carries each client from the first look to the finished delivery.</p>
         </div>
-
-        <div className="lv-wf-link" aria-hidden="true">
-          <span className="lv-wf-lock">bckup.net/g/</span>
-          <strong>sharma-wedding-k3Rm8</strong>
-          <em>One link · it never changes</em>
-        </div>
-
-        <ol className="lv-wf">
-          <li className="lv-card lv-card-white">
-            <div className="lv-wf-art">
-              <Image src={PHOTO} alt="" fill sizes="(max-width: 760px) 100vw, 25vw" style={{ objectFit: "cover", objectPosition: "25% 30%" }} />
-              <span className="lv-wf-chip lv-wf-chip-dark"><i className="lv-wf-live" /> Live from the camera</span>
-              <span className="lv-wf-chip lv-wf-chip-br">+18 new</span>
-            </div>
-            <b>01</b>
-            <strong>Shoot</strong>
-            <p>Photos reach the event gallery live, straight from the camera.</p>
-          </li>
-          <li className="lv-card lv-card-white">
-            <div className="lv-wf-art lv-wf-art-soft">
-              <div className="lv-wf-phone">
-                {["20% 30%", "70% 40%", "45% 25%", "85% 30%", "30% 60%", "60% 20%"].map((pos) => (
-                  <span key={pos}>
-                    <Image src={PHOTO} alt="" fill sizes="60px" style={{ objectFit: "cover", objectPosition: pos }} />
-                  </span>
-                ))}
-              </div>
-              <span className="lv-wf-chip lv-wf-chip-br">No app, no sign-up</span>
-            </div>
-            <b>02</b>
-            <strong>Share</strong>
-            <p>Guests and family open their links. No app, no sign-up.</p>
-          </li>
-          <li className="lv-card lv-card-white">
-            <div className="lv-wf-art">
-              <Image src="/home/henna.jpg" alt="" fill sizes="(max-width: 760px) 100vw, 25vw" style={{ objectFit: "cover" }} />
-              <b className="lv-heart" aria-hidden="true">♥</b>
-              <span className="lv-wf-chip lv-wf-chip-br">♥ 86 favourites</span>
-            </div>
-            <b>03</b>
-            <strong>Select</strong>
-            <p>The couple hearts favourites. You edit from their picks.</p>
-          </li>
-          <li className="lv-card lv-card-white">
-            <div className="lv-wf-art lv-wf-art-soft">
-              <div className="lv-wf-album">
-                {["70% 40%", "45% 25%", "25% 30%"].map((pos) => (
-                  <span key={pos}>
-                    <Image src={PHOTO} alt="" fill sizes="160px" style={{ objectFit: "cover", objectPosition: pos }} />
-                  </span>
-                ))}
-              </div>
-              <span className="lv-wf-chip lv-wf-chip-dark"><i className="lv-tick lv-wf-tick" /> Finals delivered</span>
-            </div>
-            <b>04</b>
-            <strong>Deliver</strong>
-            <p>Finals land in the same album. The link simply updates.</p>
-          </li>
-        </ol>
+        <Workflow />
       </section>
 
       {/* ── storage calculator ─────────────────────────────────────── */}
