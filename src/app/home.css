@@ -224,21 +224,56 @@
   display: block;
 }
 
-.lv-hero-h1 .lv-flip {
-  color: #a9a6d6;
-  perspective: 600px;
-  min-height: 1em;
+/* word drum under "We help you" */
+.lv-drum {
+  --drum-r: 1.85em;
+  position: relative;
+  display: block;
+  height: 1.08em;
+  margin: 0.62em 0 0.66em;
+  perspective: 1200px;
+  perspective-origin: 30% 50%;
 }
 
-.lv-flip-line {
-  display: inline-block;
-  transform-origin: 50% 100%;
-  animation: lv-flip-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.lv-drum::before,
+.lv-drum::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: min(100%, 13em);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(169, 166, 214, 0.35), transparent);
 }
 
-@keyframes lv-flip-in {
-  from { opacity: 0; transform: rotateX(-80deg) translateY(0.2em); }
-  to { opacity: 1; transform: none; }
+.lv-drum::before {
+  top: -0.06em;
+}
+
+.lv-drum::after {
+  bottom: -0.1em;
+}
+
+.lv-drum-wheel {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.lv-hero-h1 .lv-drum-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  white-space: nowrap;
+  color: #8f8cc0;
+  backface-visibility: hidden;
+  transition: opacity 0.9s ease, color 0.9s ease;
+}
+
+.lv-hero-h1 .lv-drum-face.is-on {
+  color: #cdc7ff;
+  text-shadow: 0 0 28px rgba(155, 140, 255, 0.55);
 }
 
 .lv-sr {
@@ -1295,8 +1330,8 @@
 }
 
 @media (max-width: 720px) {
-  .lv-hero-h1 .lv-flip {
-    min-height: 2em;
+  .lv-drum {
+    font-size: 0.7em;
   }
 }
 
@@ -1322,10 +1357,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lv-flip-line,
   .lv-chrome,
   .lv-chrome-shadow {
     animation: none;
+  }
+  .lv-drum-wheel,
+  .lv-hero-h1 .lv-drum-face {
+    transition: none;
   }
 }
 
