@@ -24,40 +24,8 @@ import "./home.css";
 const STUDIO = process.env.NEXT_PUBLIC_STUDIO_URL?.replace(/\/+$/, "");
 const PHOTO = "/home/wedding.jpg";
 
-// Storage claims, from bckup-memory business.md ("Intelligent, optimised
-// storage"). Keep them true when the Box changes.
-const STORAGE = [
-  {
-    n: "01",
-    title: "Automatic backup",
-    body: "Photos from the camera, Studio and phones land on your Box by themselves. Nothing to remember, nothing to copy.",
-  },
-  {
-    n: "02",
-    title: "More than one copy",
-    body: "Every upload goes to the cloud copy and to your Box. New photos and favourites also get a second drive.",
-  },
-  {
-    n: "03",
-    title: "Drives fill in order",
-    body: "Plug in a drive and that is the setup. When one fills, bckup moves to the next. A full drive can go in a drawer and its photos still list.",
-  },
-  {
-    n: "04",
-    title: "Stored once",
-    body: "Upload the same photo twice and it is kept once. bckup checks the contents, not the file name.",
-  },
-  {
-    n: "05",
-    title: "A smart cloud copy",
-    body: "The photos guests view most stay in the cloud for fast galleries. Nothing leaves the cloud before your Box has it.",
-  },
-  {
-    n: "06",
-    title: "Recovery built in",
-    body: "Each drive carries its own index and opens on any Mac or PC. Deleting is switched off on the Box.",
-  },
-];
+// Storage claims in the storage bento come from bckup-memory business.md
+// ("Intelligent, optimised storage"). Keep them true when the Box changes.
 
 export default function Home() {
   return (
@@ -90,74 +58,6 @@ export default function Home() {
             </a>
           </div>
         </div>
-      </section>
-
-      {/* ── storage first ──────────────────────────────────────────── */}
-      <section id="storage" className="lv-panel lv-storage-panel">
-        <div className="lv-section-head">
-          <div>
-            <p className="lv-kicker">Intelligent storage</p>
-            <h2 className="lv-h2">
-              Storage that looks after itself.
-              <br />
-              <span>Always in more than one place.</span>
-            </h2>
-          </div>
-          <p>
-            The upload you already do to share a wedding is also your backup.
-            No second step, no copying folders at 2 AM.
-          </p>
-        </div>
-
-        <div className="lv-copies" aria-label="Where every photo is kept">
-          <div className="lv-copies-src">
-            <div className="lv-copies-thumb">
-              <Image src={PHOTO} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: "25% 30%" }} />
-            </div>
-            <div>
-              <strong>DSC_4821.jpg</strong>
-              <span>Uploaded from the camera</span>
-            </div>
-          </div>
-          <div className="lv-copies-lines" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <ul className="lv-copies-dest">
-            <li>
-              <i className="lv-tick" />
-              <div>
-                <strong>Cloud copy</strong>
-                <span>Mumbai · serves the live gallery</span>
-              </div>
-            </li>
-            <li>
-              <i className="lv-tick" />
-              <div>
-                <strong>bckup Box · Drive 1</strong>
-                <span>Your drive, at your studio</span>
-              </div>
-            </li>
-            <li>
-              <i className="lv-tick" />
-              <div>
-                <strong>bckup Box · Drive 2</strong>
-                <span>Second copy of new photos and favourites</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <ul className="lv-store-grid">
-          {STORAGE.map((f) => (
-            <li key={f.title}>
-              <span className="lv-store-n">{f.n}</span>
-              <h3>{f.title}</h3>
-              <p>{f.body}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* ── bento ──────────────────────────────────────────────────── */}
@@ -215,6 +115,66 @@ export default function Home() {
             <span className="lv-card-note">At most one update every 15 minutes</span>
           </div>
           <PhotoCard className="b-h" label="Private link" pos="88% 40%" />
+        </div>
+      </section>
+
+      {/* ── intelligent storage, as a bento ────────────────────────── */}
+      <section id="storage" className="lv-panel lv-bento-panel">
+        <div className="lv-section-head">
+          <h2 className="lv-h2">
+            Storage that
+            <br />
+            <span>looks after itself.</span>
+          </h2>
+          <p>
+            The upload you already do to share a wedding is also your backup.
+            Every photo is kept in more than one place, without a second step.
+          </p>
+        </div>
+
+        <div className="lv-sbento">
+          <div className="lv-card lv-photo sb-a">
+            <Image src="/home/henna.jpg" alt="" fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            <span className="lv-sb-shade" aria-hidden="true" />
+            <div className="lv-sb-copies">
+              <p className="lv-sb-file">DSC_4821.jpg</p>
+              <p><i className="lv-tick" /> Cloud copy <span>Mumbai</span></p>
+              <p><i className="lv-tick" /> bckup Box <span>Drive 1</span></p>
+              <p><i className="lv-tick" /> bckup Box <span>Drive 2 · new and favourites</span></p>
+            </div>
+            <span className="lv-label">In more than one place</span>
+          </div>
+
+          <div className="lv-card lv-card-dark sb-b">
+            <p className="lv-card-k">Automatic backup</p>
+            <p className="lv-clock">1,284</p>
+            <p className="lv-card-sub">of 1,284 photos backed up as they uploaded</p>
+            <div className="lv-meter lv-meter-dark"><i style={{ width: "100%" }} /></div>
+          </div>
+
+          <div className="lv-card lv-card-white sb-c">
+            <p className="lv-card-k">Stored once</p>
+            <p className="lv-bb-head">Same photo twice? Kept once.</p>
+            <p className="lv-bb-text">bckup checks the contents, not the file name.</p>
+          </div>
+
+          <div className="lv-card lv-card-accent sb-d">
+            <p className="lv-card-k">A smart cloud copy</p>
+            <div className="lv-sb-grid" aria-hidden="true">
+              {["20% 30%", "70% 40%", "45% 25%", "85% 30%"].map((pos) => (
+                <span key={pos}>
+                  <Image src={PHOTO} alt="" fill sizes="80px" style={{ objectFit: "cover", objectPosition: pos }} />
+                </span>
+              ))}
+            </div>
+            <p className="lv-bb-text">The photos guests view most stay in the cloud. Nothing leaves it before your Box has it.</p>
+          </div>
+
+          <div className="lv-card lv-card-white sb-e">
+            <p className="lv-card-k">Recovery built in</p>
+            <p className="lv-bb-head">Each drive carries its own index.</p>
+            <p className="lv-bb-text">Opens on any Mac or PC, even without bckup.</p>
+          </div>
         </div>
       </section>
 
@@ -373,8 +333,8 @@ export default function Home() {
           <nav className="lv-footer-cols" aria-label="Footer">
             <div>
               <h3>Platform</h3>
-              <a href="#storage">Intelligent storage</a>
               <a href="#event">Events <em>New</em></a>
+              <a href="#storage">Intelligent storage</a>
               <a href="#guests">Find my photos</a>
               <a href="#box">The bckup Box</a>
               <a href="#workflow">Client workflow</a>
@@ -422,8 +382,8 @@ function Nav() {
     <header className="lv-nav" id="top">
       <Link href="/" className="lv-logo">bckup</Link>
       <nav aria-label="Main" className="lv-nav-links">
-        <a href="#storage">Storage</a>
         <a href="#event">Platform</a>
+        <a href="#storage">Storage</a>
         <a href="#guests">Guests</a>
         <a href="#box">The Box</a>
         <a href="#calculator">Calculator</a>
