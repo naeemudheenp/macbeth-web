@@ -7,7 +7,7 @@ import StorageCalculator from "@/components/StorageCalculator";
 import "./home.css";
 
 /**
- * Home page (2026-12-18), after the owner's references: a warm sand hero
+ * Home page (2026-12-18), after the owner's references: a lavender hero
  * with a chrome sculpture, a bento grid of
  * the event, a fluted-glass Find my photos section, and a footer with a big
  * photo-filled wordmark. Everything is scoped under `.lv` in home.css.
@@ -201,11 +201,11 @@ export default function Home() {
           <div className="lv-card lv-card-white b-f">
             <span className="lv-card-k">Your branding</span>
             <div className="lv-swatches" aria-hidden="true">
-              <i style={{ background: "#c9361b" }} />
-              <i style={{ background: "#e9b872" }} />
-              <i style={{ background: "#2f4a3a" }} />
-              <i style={{ background: "#efe6da" }} />
-              <i style={{ background: "#1b1612" }} />
+              <i style={{ background: "#e2492f" }} />
+              <i style={{ background: "#f3c98b" }} />
+              <i style={{ background: "#26408b" }} />
+              <i style={{ background: "#e9e4dc" }} />
+              <i style={{ background: "#17131f" }} />
             </div>
             <span className="lv-card-note">On every link and QR code</span>
           </div>
@@ -260,7 +260,7 @@ export default function Home() {
             <p className="lv-card-k">The bckup Box</p>
             <div className="lv-box-stage" aria-hidden="true">
               <span className="lv-box-glow" />
-              <BoxProduct className="lv-box-svg" light="#f0a24a" decorative />
+              <BoxProduct className="lv-box-svg" light="#9b8cff" decorative />
             </div>
             <p className="lv-bb-status">
               <i /> Online · photos landing on Drive 2
