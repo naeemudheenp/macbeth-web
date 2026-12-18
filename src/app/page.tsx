@@ -39,16 +39,14 @@ export default function Home() {
           <span className="lv-chrome-shadow" />
         </div>
         <div className="lv-hero-copy">
-          <h1 className="lv-h1">
-            Your whole studio,
-            <br />
-            in one place.
+          <h1 className="lv-h1 lv-hero-h1">
+            <span>Turn your drives into a cloud.</span>
+            <span>Run your whole studio.</span>
+            <span>Share with every client.</span>
           </h1>
           <p className="lv-lede">
-            bckup turns the hard drives you already own into your
-            studio&apos;s private cloud. And bckup Studio runs everything
-            else: every client, every event and every gallery, from the first
-            frame to the final album.
+            One place for the photos you take, the studio you run and the
+            people you shoot for. Built for wedding and event photographers.
           </p>
           <div className="lv-actions">
             <BookDemoButton source="hero" className="lv-btn lv-btn-dark">
