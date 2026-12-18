@@ -121,23 +121,6 @@ export default function Home() {
             <p className="lv-bb-text">Deleting is switched off on the Box.</p>
           </div>
 
-          <div className="lv-card lv-card-white bb-set">
-            <p className="lv-card-k">Set up for you</p>
-            <p className="lv-bb-head">On the demo call</p>
-            <p className="lv-bb-text">We set up your Box and link it to your studio.</p>
-          </div>
-
-          <div className="lv-card lv-card-accent bb-cld">
-            <p className="lv-card-k">Cloud copy · Mumbai</p>
-            <p className="lv-bb-head">Guest galleries stay fast, even when the Box is offline.</p>
-            <p className="lv-bb-text">Recent work also has a cloud copy, and nothing leaves the cloud before your Box has it.</p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-any">
-            <p className="lv-card-k">Take your drive and leave</p>
-            <p className="lv-bb-head">Opens on any Mac or PC</p>
-            <p className="lv-bb-text">Each drive carries its own index.</p>
-          </div>
         </div>
       </section>
 
@@ -150,22 +133,16 @@ export default function Home() {
             <span>from one dashboard.</span>
           </h2>
           <p>
-            Clients, galleries, guests, branding and storage. Everything your
-            studio runs on, in one place instead of five tools.
+            Galleries, guests, favourites and delivery for every function of
+            the wedding, live as you shoot.
           </p>
         </div>
 
         <div className="lv-bento">
           <PhotoCard className="b-a" label="Live gallery" pos="22% 30%" />
-          <div className="lv-card lv-card-white b-b">
-            <span className="lv-card-k">Studio storage</span>
-            <strong className="lv-big">38%</strong>
-            <div className="lv-meter"><i style={{ width: "38%" }} /></div>
-            <span className="lv-card-note">Drive 2 of 2 · no fee per drive</span>
-          </div>
           <PhotoCard className="b-c" label="Favourites" pos="70% 25%" heart />
 
-          <PhotoCard className="b-d" label="Ceremony" pos="50% 78%" wide />
+          <PhotoCard className="b-d" label="Ceremony" pos="50% 78%" />
 
           <div className="lv-card lv-card-dark b-e">
             <span className="lv-card-k">Today · Live</span>
@@ -179,22 +156,6 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="lv-card lv-card-white b-f">
-            <span className="lv-card-k">Your branding</span>
-            <div className="lv-swatches" aria-hidden="true">
-              <i style={{ background: "#e2492f" }} />
-              <i style={{ background: "#f3c98b" }} />
-              <i style={{ background: "#26408b" }} />
-              <i style={{ background: "#e9e4dc" }} />
-              <i style={{ background: "#17131f" }} />
-            </div>
-            <span className="lv-card-note">On every link and QR code</span>
-          </div>
-          <div className="lv-card lv-card-white b-g">
-            <span className="lv-card-k">WhatsApp</span>
-            <p className="lv-wa">18 new photos from the reception are up. Tap to see yours.</p>
-            <span className="lv-card-note">At most one update every 15 minutes</span>
-          </div>
           <PhotoCard className="b-h" label="Private link" pos="88% 40%" />
         </div>
       </section>

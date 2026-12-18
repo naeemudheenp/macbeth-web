@@ -1,17 +1,17 @@
 /* ============================================================================
-   Home page, lavender palette (2026-12-18, the owner's pick over warm and
-   black-and-white). Scoped under .lv so the
+   Home page palette (2026-12-18, the owner's pick "Midnight hero"): a dark
+   navy hero, light grey-white panels, indigo highlight card. Scoped under .lv so the
    other pages keep globals.css. Rounded lavender panels on a pale page,
    heavy tight Geist headlines with a grey second line, black pill buttons.
    ========================================================================== */
 
 .lv {
-  --lv-page: #f3f3f8;
+  --lv-page: #f6f6f9;
   --lv-ink: #0e0e14;
   --lv-grey: #8a8a9c;
   --lv-muted: #4c4c5c;
   --lv-line: rgba(14, 14, 20, 0.08);
-  --lv-grad: linear-gradient(180deg, #eef0fd 0%, #dfe2fb 48%, #b9c3f4 100%);
+  --lv-grad: linear-gradient(180deg, #ffffff 0%, #f0f0f5 100%);
   --lv-radius: 28px;
   --lv-accent: #e2492f;
 
@@ -173,6 +173,40 @@
 }
 
 /* ── hero ──────────────────────────────────────────────────────────────── */
+
+/* Midnight hero (owner's pick, 2026-12-18): dark navy so the chrome glows;
+   the rest of the page stays light. */
+.lv .lv-hero {
+  background:
+    radial-gradient(60% 80% at 75% 40%, #2b2a5a 0%, transparent 70%),
+    linear-gradient(180deg, #0c0c16 0%, #14142a 100%);
+  border-color: #14142a;
+  color: #ffffff;
+}
+
+.lv .lv-hero .lv-lede,
+.lv .lv-hero .lv-nav-links a {
+  color: #b9b9cc;
+}
+
+.lv .lv-hero .lv-nav-links a:hover {
+  color: #ffffff;
+}
+
+.lv .lv-hero .lv-btn-dark {
+  background: #ffffff;
+  color: var(--lv-ink);
+}
+
+.lv .lv-hero .lv-btn-dark:hover {
+  background: #e6e6ee;
+}
+
+.lv .lv-hero .lv-btn-light {
+  background: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
 
 .lv-hero {
   min-height: min(860px, calc(100vh - 24px));
@@ -384,10 +418,9 @@
 .lv-bento {
   display: grid;
   grid-template-columns: 1fr 1.2fr 1.2fr 1fr;
-  grid-template-rows: 200px 210px 210px;
+  grid-template-rows: 250px 250px;
   grid-template-areas:
-    "a d d f"
-    "b e e g"
+    "a e e d"
     "c e e h";
   gap: 12px;
 }
@@ -756,12 +789,10 @@
     grid-template-rows: none;
     grid-auto-rows: 190px;
     grid-template-areas:
-      "d d"
       "e e"
       "e e"
-      "a b"
-      "c f"
-      "g h";
+      "a d"
+      "c h";
   }
   .lv-split {
     grid-template-columns: minmax(0, 1fr);
@@ -1020,8 +1051,7 @@
   grid-auto-rows: minmax(210px, auto);
   grid-template-areas:
     "box box drv drv"
-    "box box two del"
-    "set cld cld any";
+    "box box two del";
   gap: 12px;
 }
 
@@ -1337,9 +1367,7 @@
     grid-template-areas:
       "box box"
       "drv drv"
-      "two del"
-      "set any"
-      "cld cld";
+      "two del";
   }
   .lv-box-svg {
     width: min(70%, 320px);
@@ -1352,7 +1380,7 @@
 @media (max-width: 520px) {
   .lv-boxb {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "box" "drv" "two" "del" "set" "cld" "any";
+    grid-template-areas: "box" "drv" "two" "del";
   }
   .lv-wf {
     grid-template-columns: minmax(0, 1fr);
