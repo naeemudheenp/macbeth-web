@@ -571,106 +571,6 @@
   color: #134e2f;
 }
 
-/* ── fluted glass ──────────────────────────────────────────────────────── */
-
-.lv-fg-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-}
-
-.lv-fg-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.lv-fg-copy .lv-kicker {
-  margin-bottom: 0;
-}
-
-.lv-fg-copy > p:not(.lv-kicker) {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--lv-muted);
-  max-width: 420px;
-}
-
-.lv-fg-copy .lv-hint {
-  font-family: var(--mono);
-  font-size: 12px !important;
-  color: var(--lv-grey) !important;
-}
-
-.fg {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  border-radius: 20px;
-  overflow: hidden;
-  cursor: ew-resize;
-  touch-action: pan-y;
-  box-shadow: 0 40px 80px -40px rgba(30, 40, 120, 0.55);
-}
-
-.fg-photo {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center 46%;
-}
-
-.fg-glass {
-  position: absolute;
-  inset: 0;
-  transition: clip-path 0.08s linear;
-}
-
-.fg-glass span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background-repeat: no-repeat;
-  filter: blur(1.4px) saturate(1.15);
-}
-
-/* the curve of each reed: light on one edge, shade on the other */
-.fg-glass span::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.04) 30%,
-    rgba(0, 0, 0, 0) 60%,
-    rgba(10, 20, 60, 0.22) 100%
-  );
-}
-
-.fg-handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  margin-left: -1px;
-  background: rgba(255, 255, 255, 0.9);
-  transition: left 0.08s linear;
-  pointer-events: none;
-}
-
-.fg-handle i {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 12px;
-  height: 36px;
-  border-radius: 999px;
-  background: #ffffff;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
 /* ── one link + archive ────────────────────────────────────────────────── */
 
 .lv-split {
@@ -863,7 +763,6 @@
       "c f"
       "g h";
   }
-  .lv-fg-panel,
   .lv-split {
     grid-template-columns: minmax(0, 1fr);
   }

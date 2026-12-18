@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import DemoModal, { BookDemoButton } from "@/components/BookDemo";
 import BoxProduct from "@/components/BoxProduct";
-import FlutedGlass from "@/components/FlutedGlass";
 import StorageCalculator from "@/components/StorageCalculator";
 import "./home.css";
 
@@ -56,6 +55,88 @@ export default function Home() {
             <a href="#event" className="lv-btn lv-btn-light">
               See how it works
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── the bckup Box, as a bento ─────────────────────────────── */}
+      <section id="box" className="lv-panel lv-boxb-panel">
+        <div className="lv-section-head">
+          <div>
+            <p className="lv-kicker">Our device · The bckup Box</p>
+            <h2 className="lv-h2">
+              Meet the bckup Box.
+              <br />
+              <span>Your studio&apos;s own cloud.</span>
+            </h2>
+          </div>
+          <p>
+            A small box for your studio that turns the hard drives you already
+            own into a private cloud. Every photo from your camera and from
+            Studio lands on your drives, and stays there.
+          </p>
+        </div>
+
+        <div className="lv-boxb">
+          <div className="lv-card lv-card-dark bb-box">
+            <p className="lv-card-k">The bckup Box</p>
+            <div className="lv-box-stage" aria-hidden="true">
+              <span className="lv-box-glow" />
+              <BoxProduct className="lv-box-svg" light="#9b8cff" decorative />
+            </div>
+            <p className="lv-bb-status">
+              <i /> Online · photos landing on Drive 2
+            </p>
+          </div>
+
+          <div className="lv-card lv-card-white bb-drv">
+            <p className="lv-card-k">Bring your own drives</p>
+            <ul className="lv-drives" aria-hidden="true">
+              <li>
+                <span>Drive 1</span>
+                <div className="lv-meter"><i style={{ width: "100%" }} /></div>
+                <em>Full · in the drawer, still listed</em>
+              </li>
+              <li>
+                <span>Drive 2</span>
+                <div className="lv-meter"><i style={{ width: "38%" }} /></div>
+                <em>Filling now</em>
+              </li>
+            </ul>
+            <p className="lv-bb-text">Plug in any USB hard drive. When it fills, plug in the next. No fee per drive.</p>
+          </div>
+
+          <div className="lv-card lv-card-white bb-two">
+            <p className="lv-card-k">Two copies</p>
+            <p className="lv-big">×2</p>
+            <p className="lv-bb-text">New and favourite photos are kept on two drives once you add a second.</p>
+          </div>
+
+          <div className="lv-card lv-card-white bb-del">
+            <p className="lv-card-k">Never lose a photo</p>
+            <div className="lv-toggle" aria-hidden="true">
+              <span>Delete</span>
+              <b>Off</b>
+            </div>
+            <p className="lv-bb-text">Deleting is switched off on the Box.</p>
+          </div>
+
+          <div className="lv-card lv-card-white bb-set">
+            <p className="lv-card-k">Set up for you</p>
+            <p className="lv-bb-head">On the demo call</p>
+            <p className="lv-bb-text">We set up your Box and link it to your studio.</p>
+          </div>
+
+          <div className="lv-card lv-card-accent bb-cld">
+            <p className="lv-card-k">Cloud copy · Mumbai</p>
+            <p className="lv-bb-head">Guest galleries stay fast, even when the Box is offline.</p>
+            <p className="lv-bb-text">Recent work also has a cloud copy, and nothing leaves the cloud before your Box has it.</p>
+          </div>
+
+          <div className="lv-card lv-card-white bb-any">
+            <p className="lv-card-k">Take your drive and leave</p>
+            <p className="lv-bb-head">Opens on any Mac or PC</p>
+            <p className="lv-bb-text">Each drive carries its own index.</p>
           </div>
         </div>
       </section>
@@ -178,107 +259,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── find my photos (fluted glass) ──────────────────────────── */}
-      <section id="guests" className="lv-panel lv-fg-panel">
-        <div className="lv-fg-copy">
-          <p className="lv-kicker">Guest experience · Private by design</p>
-          <h2 className="lv-h2">
-            Every guest sees
-            <br />
-            <span>only their shots.</span>
-          </h2>
-          <p>
-            A guest takes a quick selfie and the gallery comes into focus around
-            them. The selfie is never stored, and the face pattern is deleted
-            two days after the last search.
-          </p>
-          <p className="lv-hint">Move across the photo.</p>
-        </div>
-        <FlutedGlass src={PHOTO} alt="A wedding photo behind fluted glass that turns clear as you move across it" />
-      </section>
-
-      {/* ── the bckup Box, as a bento ─────────────────────────────── */}
-      <section id="box" className="lv-panel lv-boxb-panel">
-        <div className="lv-section-head">
-          <div>
-            <p className="lv-kicker">Our device · The bckup Box</p>
-            <h2 className="lv-h2">
-              Meet the bckup Box.
-              <br />
-              <span>Your studio&apos;s own cloud.</span>
-            </h2>
-          </div>
-          <p>
-            A small box for your studio that turns the hard drives you already
-            own into a private cloud. Every photo from your camera and from
-            Studio lands on your drives, and stays there.
-          </p>
-        </div>
-
-        <div className="lv-boxb">
-          <div className="lv-card lv-card-dark bb-box">
-            <p className="lv-card-k">The bckup Box</p>
-            <div className="lv-box-stage" aria-hidden="true">
-              <span className="lv-box-glow" />
-              <BoxProduct className="lv-box-svg" light="#9b8cff" decorative />
-            </div>
-            <p className="lv-bb-status">
-              <i /> Online · photos landing on Drive 2
-            </p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-drv">
-            <p className="lv-card-k">Bring your own drives</p>
-            <ul className="lv-drives" aria-hidden="true">
-              <li>
-                <span>Drive 1</span>
-                <div className="lv-meter"><i style={{ width: "100%" }} /></div>
-                <em>Full · in the drawer, still listed</em>
-              </li>
-              <li>
-                <span>Drive 2</span>
-                <div className="lv-meter"><i style={{ width: "38%" }} /></div>
-                <em>Filling now</em>
-              </li>
-            </ul>
-            <p className="lv-bb-text">Plug in any USB hard drive. When it fills, plug in the next. No fee per drive.</p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-two">
-            <p className="lv-card-k">Two copies</p>
-            <p className="lv-big">×2</p>
-            <p className="lv-bb-text">New and favourite photos are kept on two drives once you add a second.</p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-del">
-            <p className="lv-card-k">Never lose a photo</p>
-            <div className="lv-toggle" aria-hidden="true">
-              <span>Delete</span>
-              <b>Off</b>
-            </div>
-            <p className="lv-bb-text">Deleting is switched off on the Box.</p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-set">
-            <p className="lv-card-k">Set up for you</p>
-            <p className="lv-bb-head">On the demo call</p>
-            <p className="lv-bb-text">We set up your Box and link it to your studio.</p>
-          </div>
-
-          <div className="lv-card lv-card-accent bb-cld">
-            <p className="lv-card-k">Cloud copy · Mumbai</p>
-            <p className="lv-bb-head">Guest galleries stay fast, even when the Box is offline.</p>
-            <p className="lv-bb-text">Recent work also has a cloud copy, and nothing leaves the cloud before your Box has it.</p>
-          </div>
-
-          <div className="lv-card lv-card-white bb-any">
-            <p className="lv-card-k">Take your drive and leave</p>
-            <p className="lv-bb-head">Opens on any Mac or PC</p>
-            <p className="lv-bb-text">Each drive carries its own index.</p>
-          </div>
-        </div>
-      </section>
-
       {/* ── client workflow ─────────────────────────────────────────── */}
       <section id="workflow" className="lv-panel lv-plain">
         <div className="lv-section-head">
@@ -335,7 +315,6 @@ export default function Home() {
               <h3>Platform</h3>
               <a href="#event">Events <em>New</em></a>
               <a href="#storage">Intelligent storage</a>
-              <a href="#guests">Find my photos</a>
               <a href="#box">The bckup Box</a>
               <a href="#workflow">Client workflow</a>
               <a href="#calculator">Storage calculator</a>
@@ -382,10 +361,9 @@ function Nav() {
     <header className="lv-nav" id="top">
       <Link href="/" className="lv-logo">bckup</Link>
       <nav aria-label="Main" className="lv-nav-links">
+        <a href="#box">The Box</a>
         <a href="#event">Platform</a>
         <a href="#storage">Storage</a>
-        <a href="#guests">Guests</a>
-        <a href="#box">The Box</a>
         <a href="#calculator">Calculator</a>
         {STUDIO ? <a href={`${STUDIO}/signin`}>Sign in</a> : null}
         <BookDemoButton source="header" className="lv-btn lv-btn-dark lv-btn-xs">
