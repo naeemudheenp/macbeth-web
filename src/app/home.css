@@ -215,6 +215,19 @@
   justify-content: space-between;
 }
 
+.lv-hero-h1 {
+  font-size: clamp(38px, 4.4vw, 64px);
+  line-height: 1;
+}
+
+.lv-hero-h1 span {
+  display: block;
+}
+
+.lv .lv-hero .lv-hero-h1 span + span {
+  color: #a9a6d6;
+}
+
 .lv-hero-copy {
   position: relative;
   z-index: 2;
@@ -1235,6 +1248,9 @@
 @media (max-width: 440px) {
   .lv-h1 {
     font-size: 42px;
+  }
+  .lv-hero-h1 {
+    font-size: 36px;
   }
   .lv .lv-wa {
     font-size: 12px;

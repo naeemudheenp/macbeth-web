@@ -39,14 +39,14 @@ export default function Home() {
           <span className="lv-chrome-shadow" />
         </div>
         <div className="lv-hero-copy">
-          <h1 className="lv-h1">
-            Every frame.
-            <br />
-            Safe, shared, yours.
+          <h1 className="lv-h1 lv-hero-h1">
+            <span>Turn your drives into a cloud.</span>
+            <span>Run your whole studio.</span>
+            <span>Share with every client.</span>
           </h1>
           <p className="lv-lede">
-            Your own drives become your studio&apos;s private cloud, clients
-            get their galleries the same day, and you just keep shooting.
+            One place for the photos you take, the studio you run and the
+            people you shoot for. Built for wedding and event photographers.
           </p>
           <div className="lv-actions">
             <BookDemoButton source="hero" className="lv-btn lv-btn-dark">
