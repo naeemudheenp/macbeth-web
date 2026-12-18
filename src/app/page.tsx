@@ -45,10 +45,10 @@ export default function Home() {
             in one place.
           </h1>
           <p className="lv-lede">
-            bckup is studio management for wedding and event photographers.
-            Every client, every event and every photo, from the first frame to
-            the final album. And the bckup Box keeps your archive on drives you
-            own.
+            bckup turns the hard drives you already own into your
+            studio&apos;s private cloud. And bckup Studio runs everything
+            else: every client, every event and every gallery, from the first
+            frame to the final album.
           </p>
           <div className="lv-actions">
             <BookDemoButton source="hero" className="lv-btn lv-btn-dark">
@@ -91,20 +91,6 @@ export default function Home() {
           </div>
           <p className="lv-plug">Plug in. That&apos;s the setup.</p>
         </div>
-        <ul className="lv-show-specs">
-          <li>
-            <strong>Plug in any hard disk</strong>
-            Any USB drive works. When one fills, plug in the next.
-          </li>
-          <li>
-            <strong>Two copies</strong>
-            New and favourite photos sit on two drives.
-          </li>
-          <li>
-            <strong>Never lose a photo</strong>
-            Deleting is switched off on the Box.
-          </li>
-        </ul>
       </section>
 
       {/* ── bckup Studio: a tour of the app ────────────────────────── */}
