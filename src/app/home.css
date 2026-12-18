@@ -224,8 +224,57 @@
   display: block;
 }
 
-.lv .lv-hero .lv-hero-h1 span + span {
+.lv-hero-h1 .lv-flip {
   color: #a9a6d6;
+  perspective: 600px;
+  min-height: 1em;
+}
+
+.lv-flip-line {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: lv-flip-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes lv-flip-in {
+  from { opacity: 0; transform: rotateX(-80deg) translateY(0.2em); }
+  to { opacity: 1; transform: none; }
+}
+
+.lv-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lv-nomore span {
+  display: block;
+}
+
+.lv .lv-nomore span:first-child {
+  color: var(--lv-ink);
+}
+
+.lv-nomore {
+  font-size: clamp(28px, 3.4vw, 46px);
+}
+
+.lv-soon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eceaf8;
+  color: #3b46a8;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .lv-hero-copy {
@@ -1245,6 +1294,12 @@
   }
 }
 
+@media (max-width: 720px) {
+  .lv-hero-h1 .lv-flip {
+    min-height: 2em;
+  }
+}
+
 @media (max-width: 440px) {
   .lv-h1 {
     font-size: 42px;
@@ -1267,6 +1322,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lv-flip-line,
   .lv-chrome,
   .lv-chrome-shadow {
     animation: none;
@@ -1628,12 +1684,6 @@
 
 .lv-cable-r {
   transform: scaleX(-1);
-}
-
-.lv .lv-plug {
-  margin-top: 18px;
-  font-size: 14px;
-  color: #b9b9cc;
 }
 
 .lv-show-box {
