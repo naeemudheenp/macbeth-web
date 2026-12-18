@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import DemoModal, { BookDemoButton } from "@/components/BookDemo";
+import BoxProduct from "@/components/BoxProduct";
 import FlutedGlass from "@/components/FlutedGlass";
 import StorageCalculator from "@/components/StorageCalculator";
 import "./home.css";
@@ -42,7 +43,8 @@ export default function Home() {
           <p className="lv-lede">
             bckup is studio management for wedding and event photographers.
             Every client, every event and every photo, from the first frame to
-            the final album, with your archive on drives you own.
+            the final album. And the bckup Box keeps your archive on drives you
+            own.
           </p>
           <div className="lv-actions">
             <BookDemoButton source="hero" className="lv-btn lv-btn-dark">
@@ -132,38 +134,50 @@ export default function Home() {
         <FlutedGlass src={PHOTO} alt="A wedding photo behind fluted glass that turns clear as you move across it" />
       </section>
 
-      {/* ── workflow + archive ─────────────────────────────────────── */}
-      <section id="archive" className="lv-panel lv-plain">
-        <div className="lv-split">
-          <div>
-            <p className="lv-kicker">Client workflow</p>
-            <h2 className="lv-h2">
-              From first frame
-              <br />
-              <span>to final album.</span>
-            </h2>
-            <ol className="lv-steps">
-              <li><b>01</b><strong>Shoot</strong>Photos reach the gallery live from the camera.</li>
-              <li><b>02</b><strong>Share</strong>Guests and family open their links. No app.</li>
-              <li><b>03</b><strong>Select</strong>The couple hearts favourites. You edit from them.</li>
-              <li><b>04</b><strong>Deliver</strong>Finals land in the same album. The link updates.</li>
-            </ol>
-          </div>
-          <div>
-            <p className="lv-kicker">Studio archive</p>
-            <h2 className="lv-h2">
-              Every original,
-              <br />
-              <span>on drives you own.</span>
-            </h2>
-            <ul className="lv-checks">
-              <li>The bckup Box keeps every photo on your own hard drives. When one fills up, plug in another.</li>
-              <li>New and favourite photos get a second copy once you add a second drive.</li>
-              <li>A cloud copy of recent work in Mumbai keeps guest galleries fast.</li>
-              <li>Drives open on any Mac or PC. No lock-in, ever.</li>
-            </ul>
-          </div>
+      {/* ── the bckup Box ───────────────────────────────────────────── */}
+      <section id="box" className="lv-panel lv-box-panel">
+        <div className="lv-box-stage" aria-hidden="true">
+          <span className="lv-box-glow" />
+          <BoxProduct className="lv-box-svg" light="#f0a24a" decorative />
         </div>
+        <div className="lv-box-copy">
+          <p className="lv-kicker">Our device · The bckup Box</p>
+          <h2 className="lv-h2">
+            Meet the bckup Box.
+            <br />
+            <span>Your studio&apos;s own cloud.</span>
+          </h2>
+          <p className="lv-box-lede">
+            A small box for your studio that turns the hard drives you already
+            own into a private cloud. Every photo from your camera and from
+            Studio lands on your drives, and stays there.
+          </p>
+          <ul className="lv-box-specs">
+            <li><strong>Bring your own drives</strong>Plug in any USB hard drive. When it fills up, plug in the next. No fee per drive.</li>
+            <li><strong>Set up for you</strong>We set up your Box and link it to your studio on the demo call.</li>
+            <li><strong>Two copies</strong>New and favourite photos are kept on two drives once you add a second.</li>
+            <li><strong>Never lose a photo</strong>Deleting is switched off. Each drive carries its own index and opens on any Mac or PC.</li>
+          </ul>
+          <p className="lv-box-note">Recent work also has a cloud copy in Mumbai, so guest galleries stay fast even when the Box is offline.</p>
+        </div>
+      </section>
+
+      {/* ── client workflow ─────────────────────────────────────────── */}
+      <section id="workflow" className="lv-panel lv-plain">
+        <div className="lv-section-head">
+          <h2 className="lv-h2">
+            From first frame
+            <br />
+            <span>to final album.</span>
+          </h2>
+          <p>One link carries each client from the first look to the finished delivery.</p>
+        </div>
+        <ol className="lv-flow">
+          <li><b>01</b><strong>Shoot</strong>Photos reach the event gallery live, straight from the camera.</li>
+          <li><b>02</b><strong>Share</strong>Guests and family open their links. No app, no sign-up.</li>
+          <li><b>03</b><strong>Select</strong>The couple hearts favourites. You edit from their picks.</li>
+          <li><b>04</b><strong>Deliver</strong>Finals land in the same album. The link simply updates.</li>
+        </ol>
       </section>
 
       {/* ── storage calculator ─────────────────────────────────────── */}
@@ -204,7 +218,8 @@ export default function Home() {
               <h3>Platform</h3>
               <a href="#event">Events <em>New</em></a>
               <a href="#guests">Find my photos</a>
-              <a href="#archive">Archive</a>
+              <a href="#box">The bckup Box</a>
+              <a href="#workflow">Client workflow</a>
               <a href="#calculator">Storage calculator</a>
               <Link href="/compare">Compare</Link>
             </div>
@@ -251,6 +266,7 @@ function Nav() {
       <nav aria-label="Main" className="lv-nav-links">
         <a href="#event">Platform</a>
         <a href="#guests">Guests</a>
+        <a href="#box">The Box</a>
         <a href="#calculator">Calculator</a>
         {STUDIO ? <a href={`${STUDIO}/signin`}>Sign in</a> : null}
         <BookDemoButton source="header" className="lv-btn lv-btn-dark lv-btn-xs">

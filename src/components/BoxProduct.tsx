@@ -15,6 +15,7 @@ export default function BoxProduct({
   width,
   height,
   decorative = false,
+  light = "#9b6bff",
 }: {
   className?: string;
   title?: string;
@@ -24,6 +25,8 @@ export default function BoxProduct({
   height?: number;
   /** Hide from assistive tech when the surrounding scene already labels it. */
   decorative?: boolean;
+  /** Colour of the status light at the front edge. */
+  light?: string;
 }) {
   const id = useId().replace(/:/g, "");
 
@@ -106,8 +109,8 @@ export default function BoxProduct({
       </text>
 
       {/* status light on the front edge */}
-      <circle cx="120" cy="220" r="5" fill="#9b6bff" opacity="0.8" filter={`url(#glow-${id})`} />
-      <rect x="113" y="219" width="14" height="3" rx="1.5" fill="#9b6bff" />
+      <circle cx="120" cy="220" r="5" fill={light} opacity="0.8" filter={`url(#glow-${id})`} />
+      <rect x="113" y="219" width="14" height="3" rx="1.5" fill={light} />
     </svg>
   );
 }
