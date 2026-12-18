@@ -1151,9 +1151,78 @@
   margin: clamp(28px, 4vw, 48px) 0;
 }
 
+.lv-rig {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lv-drive {
+  position: relative;
+  flex: none;
+  width: clamp(64px, 9vw, 112px);
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #2c2c40 0%, #191926 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.lv-drive i {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.lv-drive span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.9vw, 11px);
+  color: #8f8fb0;
+}
+
+.lv-cable {
+  position: relative;
+  flex: none;
+  width: clamp(20px, 5vw, 72px);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3a3a52, #9b8cff);
+}
+
+.lv-cable::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 8px;
+  height: 9px;
+  border-radius: 2px;
+  background: #c9c4ff;
+}
+
+.lv-cable-r {
+  transform: scaleX(-1);
+}
+
+.lv .lv-plug {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #b9b9cc;
+}
+
 .lv-show-box {
   position: relative;
-  width: min(68vw, 380px);
+  width: min(44vw, 340px);
   height: auto;
   animation: lv-float 10s ease-in-out infinite;
 }

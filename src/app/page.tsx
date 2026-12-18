@@ -69,18 +69,31 @@ export default function Home() {
           <span>Your studio&apos;s own cloud.</span>
         </h2>
         <p className="lv-show-lede">
-          A small box that turns the hard drives you already own into a
-          private cloud. Every photo from your camera and from Studio lands
-          on your drives, and stays there.
+          Just plug in the hard drives you already own. The Box turns them
+          into your studio&apos;s private cloud: every photo from your camera
+          and from Studio lands on your drives, and stays there.
         </p>
         <div className="lv-show-stage" aria-hidden="true">
           <span className="lv-box-glow" />
-          <BoxProduct className="lv-show-box" light="#9b8cff" decorative />
+          <div className="lv-rig">
+            <div className="lv-drive">
+              <i />
+              <span>Drive 1</span>
+            </div>
+            <span className="lv-cable" />
+            <BoxProduct className="lv-show-box" light="#9b8cff" decorative />
+            <span className="lv-cable lv-cable-r" />
+            <div className="lv-drive">
+              <i />
+              <span>Drive 2</span>
+            </div>
+          </div>
+          <p className="lv-plug">Plug in. That&apos;s the setup.</p>
         </div>
         <ul className="lv-show-specs">
           <li>
-            <strong>Your own drives</strong>
-            Plug in any USB drive. When it fills, add the next.
+            <strong>Plug in any hard disk</strong>
+            Any USB drive works. When one fills, plug in the next.
           </li>
           <li>
             <strong>Two copies</strong>
