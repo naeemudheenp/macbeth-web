@@ -3,6 +3,7 @@ import Link from "next/link";
 import DemoModal, { BookDemoButton } from "@/components/BookDemo";
 import BoxProduct from "@/components/BoxProduct";
 import StorageCalculator from "@/components/StorageCalculator";
+import StudioTour from "@/components/StudioTour";
 import Workflow from "@/components/Workflow";
 import "./home.css";
 
@@ -106,40 +107,23 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* ── bento ──────────────────────────────────────────────────── */}
+      {/* ── bckup Studio: a tour of the app ────────────────────────── */}
       <section id="event" className="lv-panel lv-bento-panel">
         <div className="lv-section-head">
-          <h2 className="lv-h2">
-            Run every event
-            <br />
-            <span>from one dashboard.</span>
-          </h2>
+          <div>
+            <p className="lv-kicker">The app · bckup Studio</p>
+            <h2 className="lv-h2">
+              Run your studio
+              <br />
+              <span>from one app.</span>
+            </h2>
+          </div>
           <p>
-            Galleries, guests, favourites and delivery for every function of
-            the wedding, live as you shoot.
+            bckup Studio is where you manage every client and every event,
+            in your browser. Pick a feature to see it.
           </p>
         </div>
-
-        <div className="lv-bento">
-          <PhotoCard className="b-a" label="Live gallery" pos="22% 30%" />
-          <PhotoCard className="b-c" label="Favourites" pos="70% 25%" heart />
-
-          <PhotoCard className="b-d" label="Ceremony" pos="50% 78%" />
-
-          <div className="lv-card lv-card-dark b-e">
-            <span className="lv-card-k">Today · Live</span>
-            <strong className="lv-clock">1,284</strong>
-            <span className="lv-card-sub">photos delivered to 312 guests</span>
-            <ul className="lv-timeline">
-              <li><time>09:00</time>Haldi<span>212</span></li>
-              <li><time>11:30</time>Baraat<span>348</span></li>
-              <li className="is-now"><time>13:00</time>Ceremony<span>Live</span></li>
-              <li><time>19:00</time>Reception<span>Soon</span></li>
-            </ul>
-          </div>
-
-          <PhotoCard className="b-h" label="Private link" pos="88% 40%" />
-        </div>
+        <StudioTour />
       </section>
 
       {/* ── intelligent storage, as a bento ────────────────────────── */}
@@ -161,7 +145,7 @@ export default function Home() {
             <Image src="/home/henna.jpg" alt="" fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: "cover" }} />
             <span className="lv-sb-shade" aria-hidden="true" />
             <div className="lv-sb-copies">
-              <p className="lv-sb-file">DSC_4821.jpg</p>
+              <p className="lv-sb-file">Every photo is kept in</p>
               <p><i className="lv-tick" /> Cloud copy <span>Mumbai</span></p>
               <p><i className="lv-tick" /> bckup Box <span>Drive 1</span></p>
               <p><i className="lv-tick" /> bckup Box <span>Drive 2 · new and favourites</span></p>
@@ -179,11 +163,11 @@ export default function Home() {
           <div className="lv-card lv-card-white sb-c">
             <p className="lv-card-k">Stored once</p>
             <p className="lv-bb-head">Same photo twice? Kept once.</p>
-            <p className="lv-bb-text">bckup checks the contents, not the file name.</p>
+            <p className="lv-bb-text">Upload the same shoot twice and it takes no extra space.</p>
           </div>
 
           <div className="lv-card lv-card-accent sb-d">
-            <p className="lv-card-k">A smart cloud copy</p>
+            <p className="lv-card-k">Fast galleries</p>
             <div className="lv-sb-grid" aria-hidden="true">
               {["20% 30%", "70% 40%", "45% 25%", "85% 30%"].map((pos) => (
                 <span key={pos}>
@@ -191,13 +175,13 @@ export default function Home() {
                 </span>
               ))}
             </div>
-            <p className="lv-bb-text">The photos guests view most stay in the cloud. Nothing leaves it before your Box has it.</p>
+            <p className="lv-bb-text">Galleries open fast for every guest, and your Box keeps the originals.</p>
           </div>
 
           <div className="lv-card lv-card-white sb-e">
-            <p className="lv-card-k">Recovery built in</p>
-            <p className="lv-bb-head">Each drive carries its own index.</p>
-            <p className="lv-bb-text">Opens on any Mac or PC, even without bckup.</p>
+            <p className="lv-card-k">Yours to keep</p>
+            <p className="lv-bb-head">Take your drives anywhere.</p>
+            <p className="lv-bb-text">They open on any Mac or PC, even without bckup.</p>
           </div>
         </div>
       </section>
@@ -251,7 +235,7 @@ export default function Home() {
           <nav className="lv-footer-cols" aria-label="Footer">
             <div>
               <h3>Platform</h3>
-              <a href="#event">Events <em>New</em></a>
+              <a href="#event">bckup Studio</a>
               <a href="#storage">Intelligent storage</a>
               <a href="#box">The bckup Box</a>
               <a href="#workflow">Client workflow</a>
@@ -300,7 +284,7 @@ function Nav() {
       <Link href="/" className="lv-logo">bckup</Link>
       <nav aria-label="Main" className="lv-nav-links">
         <a href="#box">The Box</a>
-        <a href="#event">Platform</a>
+        <a href="#event">Studio</a>
         <a href="#storage">Storage</a>
         <a href="#calculator">Calculator</a>
         {STUDIO ? <a href={`${STUDIO}/signin`}>Sign in</a> : null}
@@ -312,30 +296,3 @@ function Nav() {
   );
 }
 
-function PhotoCard({
-  className,
-  label,
-  pos,
-  heart = false,
-  wide = false,
-}: {
-  className: string;
-  label: string;
-  pos: string;
-  heart?: boolean;
-  wide?: boolean;
-}) {
-  return (
-    <div className={`lv-card lv-photo ${className}`}>
-      <Image
-        src={PHOTO}
-        alt=""
-        fill
-        sizes={wide ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"}
-        style={{ objectFit: "cover", objectPosition: pos, transform: wide ? undefined : "scale(1.6)", transformOrigin: pos }}
-      />
-      {heart ? <b className="lv-heart" aria-hidden="true">♥</b> : null}
-      <span className="lv-label">{label}</span>
-    </div>
-  );
-}
