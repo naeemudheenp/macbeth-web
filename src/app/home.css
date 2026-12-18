@@ -1043,52 +1043,12 @@
   }
 }
 
-/* ── the bckup Box (bento) ───────────────────────────────── */
-
-.lv-boxb {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: minmax(210px, auto);
-  grid-template-areas:
-    "box box drv drv"
-    "box box two del";
-  gap: 12px;
-}
-
-.bb-box { grid-area: box; }
-.bb-drv { grid-area: drv; }
-.bb-two { grid-area: two; }
-.bb-del { grid-area: del; }
-.bb-set { grid-area: set; }
-.bb-cld { grid-area: cld; }
-.bb-any { grid-area: any; }
-
-.bb-box {
-  background:
-    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(155, 140, 255, 0.18), transparent 70%),
-    linear-gradient(180deg, #1c1c2a 0%, #0e0e14 100%);
-}
-
-.bb-box .lv-box-stage {
+.lv-box-stage {
   flex: 1;
   padding: 12px 0;
 }
 
-.lv .lv-bb-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: #c4c6dc;
-}
 
-.lv-bb-status i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #9b8cff;
-  box-shadow: 0 0 0 4px rgba(155, 140, 255, 0.25);
-}
 
 .lv .lv-bb-text {
   margin-top: auto;
@@ -1116,54 +1076,11 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
-.lv-drives {
-  list-style: none;
-  margin: 14px 0 12px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
 
-.lv-drives li {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  column-gap: 12px;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 500;
-}
 
-.lv-drives .lv-meter {
-  margin: 0;
-}
 
-.lv-drives em {
-  grid-column: 2;
-  font-style: normal;
-  font-size: 12px;
-  color: var(--lv-grey);
-}
 
-.lv-toggle {
-  margin: 18px 0 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 10px 10px 16px;
-  border-radius: 999px;
-  background: #f3f3f8;
-  font-size: 14px;
-  font-weight: 500;
-}
 
-.lv-toggle b {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--lv-ink);
-  color: #ffffff;
-  font-size: 12px;
-}
 
 .lv-box-stage {
   position: relative;
@@ -1187,207 +1104,273 @@
   animation: lv-float 10s ease-in-out infinite;
 }
 
-/* ── client workflow (four illustrated steps on one link) ──────────────── */
+/* ── the bckup Box: product showcase on midnight ───────────────────────── */
 
-.lv-wf-link {
+.lv .lv-show {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 2px;
-  width: fit-content;
-  max-width: 100%;
-  margin-bottom: 16px;
-  padding: 10px 10px 10px 18px;
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 12px 30px -18px rgba(30, 40, 120, 0.45);
-  font-size: 14px;
-}
-
-.lv-wf-lock {
-  color: var(--lv-grey);
-}
-
-.lv-wf-link em {
-  margin-left: 14px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--lv-ink);
+  text-align: center;
+  padding-top: clamp(56px, 8vw, 112px);
+  padding-bottom: clamp(48px, 6vw, 88px);
+  background:
+    radial-gradient(50% 55% at 50% 62%, rgba(110, 100, 230, 0.35) 0%, transparent 70%),
+    linear-gradient(180deg, #0c0c16 0%, #14142a 100%);
+  border-color: #14142a;
   color: #ffffff;
-  font-style: normal;
-  font-size: 12px;
-  white-space: nowrap;
 }
 
-.lv-wf {
+.lv-show .lv-kicker {
+  color: #9b9bb4;
+}
+
+.lv-show-h {
+  font-size: clamp(38px, 5.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+
+.lv-show-h span {
+  color: #8f8fb0;
+}
+
+.lv .lv-show-lede {
+  margin-top: 22px;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #b9b9cc;
+}
+
+.lv-show-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: clamp(28px, 4vw, 48px) 0;
+}
+
+.lv-show-box {
+  position: relative;
+  width: min(68vw, 380px);
+  height: auto;
+  animation: lv-float 10s ease-in-out infinite;
+}
+
+.lv-show-specs {
   list-style: none;
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 920px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  counter-reset: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.lv-wf > li {
-  padding: 10px 10px 22px;
+.lv-show-specs li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 20px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9b9bb4;
 }
 
-.lv-wf-art {
-  position: relative;
-  height: 220px;
-  margin-bottom: 18px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #eef0fd;
+.lv-show-specs li + li {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.lv-wf-art-soft {
+.lv-show-specs strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ── client workflow: steps + one photo ────────────────────────────────── */
+
+.wf {
   display: grid;
-  place-items: center;
-  background: linear-gradient(160deg, #eef0fd, #dfe2fb);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: stretch;
 }
 
-.lv-wf > li > b {
-  padding: 0 8px;
-  font-family: var(--mono);
-  font-weight: 400;
-  font-size: 12px;
+.wf-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--lv-line);
+}
+
+.wf-steps li {
+  border-bottom: 1px solid var(--lv-line);
+}
+
+.wf-steps button {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 8px;
+  padding: 22px 4px;
   color: var(--lv-grey);
+  transition: color 0.25s ease;
 }
 
-.lv-wf > li > strong {
-  display: block;
-  margin-top: 8px;
-  padding: 0 8px;
-  font-size: 22px;
+.wf-steps button:focus-visible {
+  outline: 2px solid var(--lv-ink);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.wf-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding-top: 8px;
+}
+
+.wf-t {
+  font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
-.lv .lv-wf > li > p {
-  margin-top: 6px;
-  padding: 0 8px;
-  font-size: 14px;
+.wf-b {
+  grid-column: 2;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--lv-muted);
+  transition: max-height 0.35s ease, opacity 0.35s ease, margin 0.35s ease;
 }
 
-.lv-wf-chip {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: #ffffff;
-  font-size: 12px;
-  font-weight: 500;
+.wf-steps button.is-active {
   color: var(--lv-ink);
-  white-space: nowrap;
 }
 
-.lv-wf-chip-dark {
-  background: rgba(14, 14, 20, 0.82);
-  color: #ffffff;
-  backdrop-filter: blur(8px);
+.wf-steps button.is-active .wf-b {
+  max-height: 80px;
+  opacity: 1;
+  margin-top: 6px;
 }
 
-.lv-wf-chip-br {
-  left: auto;
-  top: auto;
-  right: 10px;
-  bottom: 10px;
-}
-
-.lv-wf-live {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
-}
-
-.lv-wf-tick {
-  width: 14px;
-  height: 14px;
-  background: #22c55e;
-}
-
-.lv-wf-tick::after {
-  left: 4px;
-  top: 2px;
-}
-
-.lv-wf-phone {
-  width: 112px;
-  height: 180px;
-  margin-top: 8px;
-  padding: 18px 8px 8px;
+.wf-stage {
+  position: relative;
+  min-height: 440px;
   border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid rgba(14, 14, 20, 0.08);
-  box-shadow: 0 20px 36px -18px rgba(30, 40, 120, 0.5);
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 4px;
-}
-
-.lv-wf-phone span,
-.lv-wf-album span {
-  position: relative;
   overflow: hidden;
-  border-radius: 4px;
+  background: #e9e9ef;
 }
 
-.lv-wf-album {
-  position: relative;
-  width: 150px;
-  height: 120px;
-  margin-top: 16px;
-}
-
-.lv-wf-album span {
+.wf-shot {
   position: absolute;
   inset: 0;
-  border: 4px solid #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 16px 30px -16px rgba(30, 40, 120, 0.55);
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.6s ease, transform 1.2s ease;
 }
 
-.lv-wf-album span:nth-child(1) { transform: rotate(-8deg) translate(-18px, 4px); }
-.lv-wf-album span:nth-child(2) { transform: rotate(6deg) translate(16px, 2px); }
-.lv-wf-album span:nth-child(3) { transform: rotate(-1deg); }
+.wf-shot.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.wf-url {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 13px;
+  color: var(--lv-grey);
+  max-width: calc(100% - 32px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wf-url b {
+  color: var(--lv-ink);
+  font-weight: 600;
+}
+
+.wf-url i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.wf-chip {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #0e0e14;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  animation: wf-in 0.45s ease both;
+}
+
+@keyframes wf-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .wf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wf-stage {
+    min-height: 320px;
+    order: -1;
+  }
+  .lv-show-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lv-show-specs li + li {
+    border-left: 0;
+  }
+  .lv-show-specs li {
+    padding: 18px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-shot,
+  .wf-b,
+  .wf-chip,
+  .lv-show-box {
+    transition: none;
+    animation: none;
+  }
+}
 
 @media (max-width: 1000px) {
-  .lv-boxb {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "box box"
-      "drv drv"
-      "two del";
-  }
   .lv-box-svg {
     width: min(70%, 320px);
-  }
-  .lv-wf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 520px) {
-  .lv-boxb {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "box" "drv" "two" "del";
-  }
-  .lv-wf {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lv-wf-link em {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1396,14 +1379,8 @@
   }
 }
 
-.bb-box .lv-box-svg {
-  width: min(78%, 360px);
-}
 
 @media (max-width: 520px) {
-  .lv-boxb {
-    grid-auto-rows: auto;
-  }
   .lv .lv-bb-text {
     margin-top: 16px;
   }
