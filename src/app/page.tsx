@@ -7,9 +7,9 @@ import StorageCalculator from "@/components/StorageCalculator";
 import "./home.css";
 
 /**
- * Home page (2026-12-18), after the owner's references: a warm sand hero
- * with a chrome sculpture, a bento grid of
- * the event, a fluted-glass Find my photos section, and a footer with a big
+ * Home page (2026-12-18), after the owner's references: a pure black and
+ * white look, a hero with a fan of photo prints, storage first (intelligent
+ * storage, copies, automatic backup), then a bento grid of the event, a fluted-glass Find my photos section, and a footer with a big
  * photo-filled wordmark. Everything is scoped under `.lv` in home.css.
  *
  * Images in public/home/ are AI-generated (ElevenLabs) stand-ins, not real
@@ -24,6 +24,41 @@ import "./home.css";
 const STUDIO = process.env.NEXT_PUBLIC_STUDIO_URL?.replace(/\/+$/, "");
 const PHOTO = "/home/wedding.jpg";
 
+// Storage claims, from bckup-memory business.md ("Intelligent, optimised
+// storage"). Keep them true when the Box changes.
+const STORAGE = [
+  {
+    n: "01",
+    title: "Automatic backup",
+    body: "Photos from the camera, Studio and phones land on your Box by themselves. Nothing to remember, nothing to copy.",
+  },
+  {
+    n: "02",
+    title: "More than one copy",
+    body: "Every upload goes to the cloud copy and to your Box. New photos and favourites also get a second drive.",
+  },
+  {
+    n: "03",
+    title: "Drives fill in order",
+    body: "Plug in a drive and that is the setup. When one fills, bckup moves to the next. A full drive can go in a drawer and its photos still list.",
+  },
+  {
+    n: "04",
+    title: "Stored once",
+    body: "Upload the same photo twice and it is kept once. bckup checks the contents, not the file name.",
+  },
+  {
+    n: "05",
+    title: "A smart cloud copy",
+    body: "The photos guests view most stay in the cloud for fast galleries. Nothing leaves the cloud before your Box has it.",
+  },
+  {
+    n: "06",
+    title: "Recovery built in",
+    body: "Each drive carries its own index and opens on any Mac or PC. Deleting is switched off on the Box.",
+  },
+];
+
 export default function Home() {
   return (
     <div className="lv">
@@ -31,30 +66,111 @@ export default function Home() {
       <section className="lv-panel lv-hero">
         <Nav />
         <div className="lv-hero-art" aria-hidden="true">
-          <Image src="/home/chrome.webp" alt="" width={1024} height={1024} preload className="lv-chrome" />
-          <span className="lv-chrome-shadow" />
+          <div className="lv-print lv-print-1">
+            <Image src="/home/henna.jpg" alt="" fill sizes="300px" style={{ objectFit: "cover" }} />
+          </div>
+          <div className="lv-print lv-print-2">
+            <Image src={PHOTO} alt="" fill sizes="300px" style={{ objectFit: "cover", objectPosition: "70% 40%" }} />
+          </div>
+          <div className="lv-print lv-print-3">
+            <Image src={PHOTO} alt="" fill sizes="360px" preload style={{ objectFit: "cover", objectPosition: "25% 30%" }} />
+          </div>
+          <div className="lv-chip lv-chip-a">
+            <i className="lv-tick" /> Backed up <span>Box + cloud copy</span>
+          </div>
+          <div className="lv-chip lv-chip-b">
+            <i className="lv-live" /> 1,284 photos <span>Sharma wedding</span>
+          </div>
         </div>
         <div className="lv-hero-copy">
           <h1 className="lv-h1">
-            Your whole studio,
+            Never lose
             <br />
-            in one place.
+            a photo again.
           </h1>
           <p className="lv-lede">
-            bckup is studio management for wedding and event photographers.
-            Every client, every event and every photo, from the first frame to
-            the final album. And the bckup Box keeps your archive on drives you
-            own.
+            Intelligent storage and studio management for wedding and event
+            photographers. Every upload is backed up on its own, kept in more
+            than one place and organised on drives you own. Then share,
+            deliver and run every event from the same place.
           </p>
           <div className="lv-actions">
             <BookDemoButton source="hero" className="lv-btn lv-btn-dark">
               Book a demo
             </BookDemoButton>
-            <a href="#event" className="lv-btn lv-btn-light">
-              See how it works
+            <a href="#storage" className="lv-btn lv-btn-light">
+              See how storage works
             </a>
           </div>
         </div>
+      </section>
+
+      {/* ── storage first ──────────────────────────────────────────── */}
+      <section id="storage" className="lv-panel lv-storage-panel">
+        <div className="lv-section-head">
+          <div>
+            <p className="lv-kicker">Intelligent storage</p>
+            <h2 className="lv-h2">
+              Storage that looks after itself.
+              <br />
+              <span>Always in more than one place.</span>
+            </h2>
+          </div>
+          <p>
+            The upload you already do to share a wedding is also your backup.
+            No second step, no copying folders at 2 AM.
+          </p>
+        </div>
+
+        <div className="lv-copies" aria-label="Where every photo is kept">
+          <div className="lv-copies-src">
+            <div className="lv-copies-thumb">
+              <Image src={PHOTO} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: "25% 30%" }} />
+            </div>
+            <div>
+              <strong>DSC_4821.jpg</strong>
+              <span>Uploaded from the camera</span>
+            </div>
+          </div>
+          <div className="lv-copies-lines" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <ul className="lv-copies-dest">
+            <li>
+              <i className="lv-tick" />
+              <div>
+                <strong>Cloud copy</strong>
+                <span>Mumbai · serves the live gallery</span>
+              </div>
+            </li>
+            <li>
+              <i className="lv-tick" />
+              <div>
+                <strong>bckup Box · Drive 1</strong>
+                <span>Your drive, at your studio</span>
+              </div>
+            </li>
+            <li>
+              <i className="lv-tick" />
+              <div>
+                <strong>bckup Box · Drive 2</strong>
+                <span>Second copy of new photos and favourites</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <ul className="lv-store-grid">
+          {STORAGE.map((f) => (
+            <li key={f.title}>
+              <span className="lv-store-n">{f.n}</span>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ── bento ──────────────────────────────────────────────────── */}
@@ -98,11 +214,11 @@ export default function Home() {
           <div className="lv-card lv-card-white b-f">
             <span className="lv-card-k">Your branding</span>
             <div className="lv-swatches" aria-hidden="true">
-              <i style={{ background: "#c9361b" }} />
-              <i style={{ background: "#e9b872" }} />
-              <i style={{ background: "#2f4a3a" }} />
-              <i style={{ background: "#efe6da" }} />
-              <i style={{ background: "#1b1612" }} />
+              <i style={{ background: "#000000" }} />
+              <i style={{ background: "#555555" }} />
+              <i style={{ background: "#9a9a9a" }} />
+              <i style={{ background: "#e6e6e6" }} />
+              <i style={{ background: "#ffffff" }} />
             </div>
             <span className="lv-card-note">On every link and QR code</span>
           </div>
@@ -138,7 +254,7 @@ export default function Home() {
       <section id="box" className="lv-panel lv-box-panel">
         <div className="lv-box-stage" aria-hidden="true">
           <span className="lv-box-glow" />
-          <BoxProduct className="lv-box-svg" light="#f0a24a" decorative />
+          <BoxProduct className="lv-box-svg" light="#22c55e" decorative />
         </div>
         <div className="lv-box-copy">
           <p className="lv-kicker">Our device · The bckup Box</p>
@@ -216,6 +332,7 @@ export default function Home() {
           <nav className="lv-footer-cols" aria-label="Footer">
             <div>
               <h3>Platform</h3>
+              <a href="#storage">Intelligent storage</a>
               <a href="#event">Events <em>New</em></a>
               <a href="#guests">Find my photos</a>
               <a href="#box">The bckup Box</a>
@@ -264,6 +381,7 @@ function Nav() {
     <header className="lv-nav" id="top">
       <Link href="/" className="lv-logo">bckup</Link>
       <nav aria-label="Main" className="lv-nav-links">
+        <a href="#storage">Storage</a>
         <a href="#event">Platform</a>
         <a href="#guests">Guests</a>
         <a href="#box">The Box</a>
