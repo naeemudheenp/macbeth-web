@@ -260,7 +260,7 @@ export default function Home() {
       </section>
 
       {/* ── client workflow ─────────────────────────────────────────── */}
-      <section id="workflow" className="lv-panel lv-plain">
+      <section id="workflow" className="lv-panel lv-bento-panel">
         <div className="lv-section-head">
           <h2 className="lv-h2">
             From first frame
@@ -269,11 +269,64 @@ export default function Home() {
           </h2>
           <p>One link carries each client from the first look to the finished delivery.</p>
         </div>
-        <ol className="lv-flow">
-          <li><b>01</b><strong>Shoot</strong>Photos reach the event gallery live, straight from the camera.</li>
-          <li><b>02</b><strong>Share</strong>Guests and family open their links. No app, no sign-up.</li>
-          <li><b>03</b><strong>Select</strong>The couple hearts favourites. You edit from their picks.</li>
-          <li><b>04</b><strong>Deliver</strong>Finals land in the same album. The link simply updates.</li>
+
+        <div className="lv-wf-link" aria-hidden="true">
+          <span className="lv-wf-lock">bckup.net/g/</span>
+          <strong>sharma-wedding-k3Rm8</strong>
+          <em>One link · it never changes</em>
+        </div>
+
+        <ol className="lv-wf">
+          <li className="lv-card lv-card-white">
+            <div className="lv-wf-art">
+              <Image src={PHOTO} alt="" fill sizes="(max-width: 760px) 100vw, 25vw" style={{ objectFit: "cover", objectPosition: "25% 30%" }} />
+              <span className="lv-wf-chip lv-wf-chip-dark"><i className="lv-wf-live" /> Live from the camera</span>
+              <span className="lv-wf-chip lv-wf-chip-br">+18 new</span>
+            </div>
+            <b>01</b>
+            <strong>Shoot</strong>
+            <p>Photos reach the event gallery live, straight from the camera.</p>
+          </li>
+          <li className="lv-card lv-card-white">
+            <div className="lv-wf-art lv-wf-art-soft">
+              <div className="lv-wf-phone">
+                {["20% 30%", "70% 40%", "45% 25%", "85% 30%", "30% 60%", "60% 20%"].map((pos) => (
+                  <span key={pos}>
+                    <Image src={PHOTO} alt="" fill sizes="60px" style={{ objectFit: "cover", objectPosition: pos }} />
+                  </span>
+                ))}
+              </div>
+              <span className="lv-wf-chip lv-wf-chip-br">No app, no sign-up</span>
+            </div>
+            <b>02</b>
+            <strong>Share</strong>
+            <p>Guests and family open their links. No app, no sign-up.</p>
+          </li>
+          <li className="lv-card lv-card-white">
+            <div className="lv-wf-art">
+              <Image src="/home/henna.jpg" alt="" fill sizes="(max-width: 760px) 100vw, 25vw" style={{ objectFit: "cover" }} />
+              <b className="lv-heart" aria-hidden="true">♥</b>
+              <span className="lv-wf-chip lv-wf-chip-br">♥ 86 favourites</span>
+            </div>
+            <b>03</b>
+            <strong>Select</strong>
+            <p>The couple hearts favourites. You edit from their picks.</p>
+          </li>
+          <li className="lv-card lv-card-white">
+            <div className="lv-wf-art lv-wf-art-soft">
+              <div className="lv-wf-album">
+                {["70% 40%", "45% 25%", "25% 30%"].map((pos) => (
+                  <span key={pos}>
+                    <Image src={PHOTO} alt="" fill sizes="160px" style={{ objectFit: "cover", objectPosition: pos }} />
+                  </span>
+                ))}
+              </div>
+              <span className="lv-wf-chip lv-wf-chip-dark"><i className="lv-tick lv-wf-tick" /> Finals delivered</span>
+            </div>
+            <b>04</b>
+            <strong>Deliver</strong>
+            <p>Finals land in the same album. The link simply updates.</p>
+          </li>
         </ol>
       </section>
 
