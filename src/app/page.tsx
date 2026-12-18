@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import DemoModal, { BookDemoButton } from "@/components/BookDemo";
 import FlutedGlass from "@/components/FlutedGlass";
+import StorageCalculator from "@/components/StorageCalculator";
 import "./home.css";
 
 /**
@@ -165,6 +166,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── storage calculator ─────────────────────────────────────── */}
+      <section id="calculator" className="lv-panel lv-calc-panel">
+        <div className="lv-section-head">
+          <h2 className="lv-h2">
+            How much do you
+            <br />
+            <span>keep today?</span>
+          </h2>
+          <p>
+            Move the sliders to see what your archive costs in a cloud plan,
+            and what it costs on drives you own.
+          </p>
+        </div>
+        <StorageCalculator />
+      </section>
+
       {/* ── footer ─────────────────────────────────────────────────── */}
       <footer className="lv-panel lv-footer">
         <div className="lv-footer-top">
@@ -188,6 +205,7 @@ export default function Home() {
               <a href="#event">Events <em>New</em></a>
               <a href="#guests">Find my photos</a>
               <a href="#archive">Archive</a>
+              <a href="#calculator">Storage calculator</a>
               <Link href="/compare">Compare</Link>
             </div>
             <div>
@@ -233,7 +251,7 @@ function Nav() {
       <nav aria-label="Main" className="lv-nav-links">
         <a href="#event">Platform</a>
         <a href="#guests">Guests</a>
-        <a href="#archive">Archive</a>
+        <a href="#calculator">Calculator</a>
         {STUDIO ? <a href={`${STUDIO}/signin`}>Sign in</a> : null}
         <BookDemoButton source="header" className="lv-btn lv-btn-dark lv-btn-xs">
           Book a demo
