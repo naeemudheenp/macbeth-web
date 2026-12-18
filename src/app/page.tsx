@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import DemoModal, { BookDemoButton } from "@/components/BookDemo";
 import BoxProduct from "@/components/BoxProduct";
+import HeroRotator from "@/components/HeroRotator";
 import StorageCalculator from "@/components/StorageCalculator";
 import StudioTour from "@/components/StudioTour";
 import Workflow from "@/components/Workflow";
@@ -39,15 +40,7 @@ export default function Home() {
           <span className="lv-chrome-shadow" />
         </div>
         <div className="lv-hero-copy">
-          <h1 className="lv-h1 lv-hero-h1">
-            <span>Turn your drives into a cloud.</span>
-            <span>Run your whole studio.</span>
-            <span>Share with every client.</span>
-          </h1>
-          <p className="lv-lede">
-            One place for the photos you take, the studio you run and the
-            people you shoot for. Built for wedding and event photographers.
-          </p>
+          <HeroRotator />
           <div className="lv-actions">
             <BookDemoButton source="hero" className="lv-btn lv-btn-dark">
               Book a demo
@@ -87,7 +80,6 @@ export default function Home() {
               <span>Drive 2</span>
             </div>
           </div>
-          <p className="lv-plug">Plug in. That&apos;s the setup.</p>
         </div>
       </section>
 
@@ -203,12 +195,15 @@ export default function Home() {
       <footer className="lv-panel lv-footer">
         <div className="lv-footer-top">
           <div className="lv-footer-cta">
-            <h2 className="lv-h2">
-              Run your studio
-              <br />
-              <span>on bckup.</span>
+            <h2 className="lv-h2 lv-nomore">
+              <span>No more paying for cloud space.</span>
+              <span>No more paying for client sharing.</span>
+              <span>
+                No more paying for a portfolio website.{" "}
+                <em className="lv-soon">Coming soon</em>
+              </span>
             </h2>
-            <p>A short call, and we set up your studio for you.</p>
+            <p>A short call, and we set up your studio on bckup.</p>
             <div className="lv-pill-form">
               <a href="mailto:support@bckup.net">support@bckup.net</a>
               <BookDemoButton source="footer" className="lv-btn lv-btn-dark lv-btn-sm">
