@@ -2,16 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import DemoModal, { BookDemoButton } from "@/components/BookDemo";
 import BoxProduct from "@/components/BoxProduct";
-import Concertina from "@/components/Concertina";
 import StorageCalculator from "@/components/StorageCalculator";
 import StudioTour from "@/components/StudioTour";
 import Workflow from "@/components/Workflow";
 import "./home.css";
 
 /**
- * Home page (2026-12-18): a midnight hero with a folded, sliding row of
- * photos and features (Concertina), the Box showcase, the Studio tour, a
- * storage bento, the workflow, the calculator and a footer with a big
+ * Home page (2026-12-18), after the owner's references: a lavender hero
+ * with a chrome sculpture, a bento grid of
+ * the event, a fluted-glass Find my photos section, and a footer with a big
  * photo-filled wordmark. Everything is scoped under `.lv` in home.css.
  *
  * Images in public/home/ are AI-generated (ElevenLabs) stand-ins, not real
@@ -35,6 +34,10 @@ export default function Home() {
       {/* ── hero ───────────────────────────────────────────────────── */}
       <section className="lv-panel lv-hero">
         <Nav />
+        <div className="lv-hero-art" aria-hidden="true">
+          <Image src="/home/chrome.webp" alt="" width={1024} height={1024} preload className="lv-chrome" />
+          <span className="lv-chrome-shadow" />
+        </div>
         <div className="lv-hero-copy">
           <h1 className="lv-h1">
             Your whole studio,
@@ -56,7 +59,6 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <Concertina />
       </section>
 
       {/* ── the bckup Box: a calm product showcase ──────────────────── */}
@@ -174,11 +176,11 @@ export default function Home() {
       <section id="workflow" className="lv-panel lv-bento-panel">
         <div className="lv-section-head">
           <h2 className="lv-h2">
-            From first frame
+            You take the pictures.
             <br />
-            <span>to final album.</span>
+            <span>We handle the rest.</span>
           </h2>
-          <p>One link carries each client from the first look to the finished delivery.</p>
+          <p>bckup backs up, shares and delivers every photo, so you can stay behind the camera.</p>
         </div>
         <Workflow />
       </section>
