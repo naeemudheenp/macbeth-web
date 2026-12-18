@@ -19,13 +19,13 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "bckup — the platform for professional photographers",
+  title: "bckup — photography studio management",
   description:
-    "bckup runs everything after the shutter: live event galleries, client sharing, guest photo search and WhatsApp updates, with every original kept on drives you own.",
+    "bckup is studio management for wedding and event photographers: clients, live event galleries, guest photo search, WhatsApp updates and delivery in one place, with every original kept on drives you own.",
   openGraph: {
-    title: "bckup — the platform for professional photographers",
+    title: "bckup — photography studio management",
     description:
-      "Live event galleries, client sharing and guest photo search in one place, with your archive on drives you own.",
+      "Your whole studio in one place: clients, events, galleries and delivery, with your archive on drives you own.",
     type: "website",
   },
 };

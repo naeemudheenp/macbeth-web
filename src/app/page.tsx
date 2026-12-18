@@ -6,8 +6,8 @@ import StorageCalculator from "@/components/StorageCalculator";
 import "./home.css";
 
 /**
- * Home page, lavender "studio" design (2026-12-18), after the owner's
- * references: a light lavender hero with a chrome sculpture, a bento grid of
+ * Home page (2026-12-18), after the owner's references: a warm sand hero
+ * with a chrome sculpture, a bento grid of
  * the event, a fluted-glass Find my photos section, and a footer with a big
  * photo-filled wordmark. Everything is scoped under `.lv` in home.css.
  *
@@ -35,14 +35,14 @@ export default function Home() {
         </div>
         <div className="lv-hero-copy">
           <h1 className="lv-h1">
-            Photos that find
+            Your whole studio,
             <br />
-            their people.
+            in one place.
           </h1>
           <p className="lv-lede">
-            bckup is the platform for wedding and event photographers. Live
-            galleries, client sharing and guest photo search in one place, with
-            every original kept on drives you own.
+            bckup is studio management for wedding and event photographers.
+            Every client, every event and every photo, from the first frame to
+            the final album, with your archive on drives you own.
           </p>
           <div className="lv-actions">
             <BookDemoButton source="hero" className="lv-btn lv-btn-dark">
@@ -59,20 +59,20 @@ export default function Home() {
       <section id="event" className="lv-panel lv-bento-panel">
         <div className="lv-section-head">
           <h2 className="lv-h2">
-            The whole event
+            Run every event
             <br />
-            <span>on one page.</span>
+            <span>from one dashboard.</span>
           </h2>
           <p>
-            From the first frame to the final album, everything you and your
-            clients need lives in one place.
+            Clients, galleries, guests, branding and storage. Everything your
+            studio runs on, in one place instead of five tools.
           </p>
         </div>
 
         <div className="lv-bento">
           <PhotoCard className="b-a" label="Live gallery" pos="22% 30%" />
           <div className="lv-card lv-card-white b-b">
-            <span className="lv-card-k">Your Box</span>
+            <span className="lv-card-k">Studio storage</span>
             <strong className="lv-big">38%</strong>
             <div className="lv-meter"><i style={{ width: "38%" }} /></div>
             <span className="lv-card-note">Drive 2 of 2 · no fee per drive</span>
@@ -96,11 +96,11 @@ export default function Home() {
           <div className="lv-card lv-card-white b-f">
             <span className="lv-card-k">Your branding</span>
             <div className="lv-swatches" aria-hidden="true">
-              <i style={{ background: "#e2492f" }} />
-              <i style={{ background: "#f3c98b" }} />
-              <i style={{ background: "#26408b" }} />
-              <i style={{ background: "#e9e4dc" }} />
-              <i style={{ background: "#17131f" }} />
+              <i style={{ background: "#c9361b" }} />
+              <i style={{ background: "#e9b872" }} />
+              <i style={{ background: "#2f4a3a" }} />
+              <i style={{ background: "#efe6da" }} />
+              <i style={{ background: "#1b1612" }} />
             </div>
             <span className="lv-card-note">On every link and QR code</span>
           </div>
@@ -116,7 +116,7 @@ export default function Home() {
       {/* ── find my photos (fluted glass) ──────────────────────────── */}
       <section id="guests" className="lv-panel lv-fg-panel">
         <div className="lv-fg-copy">
-          <p className="lv-kicker">Find my photos · Private by design</p>
+          <p className="lv-kicker">Guest experience · Private by design</p>
           <h2 className="lv-h2">
             Every guest sees
             <br />
@@ -136,11 +136,11 @@ export default function Home() {
       <section id="archive" className="lv-panel lv-plain">
         <div className="lv-split">
           <div>
-            <p className="lv-kicker">One link</p>
+            <p className="lv-kicker">Client workflow</p>
             <h2 className="lv-h2">
-              First look to
+              From first frame
               <br />
-              <span>final album.</span>
+              <span>to final album.</span>
             </h2>
             <ol className="lv-steps">
               <li><b>01</b><strong>Shoot</strong>Photos reach the gallery live from the camera.</li>
@@ -150,7 +150,7 @@ export default function Home() {
             </ol>
           </div>
           <div>
-            <p className="lv-kicker">Your archive</p>
+            <p className="lv-kicker">Studio archive</p>
             <h2 className="lv-h2">
               Every original,
               <br />
@@ -170,13 +170,13 @@ export default function Home() {
       <section id="calculator" className="lv-panel lv-calc-panel">
         <div className="lv-section-head">
           <h2 className="lv-h2">
-            How much do you
+            What does your
             <br />
-            <span>keep today?</span>
+            <span>archive cost you?</span>
           </h2>
           <p>
-            Move the sliders to see what your archive costs in a cloud plan,
-            and what it costs on drives you own.
+            Tell us how much your studio keeps today and see what it costs in a
+            cloud plan, and on drives you own.
           </p>
         </div>
         <StorageCalculator />
@@ -187,11 +187,11 @@ export default function Home() {
         <div className="lv-footer-top">
           <div className="lv-footer-cta">
             <h2 className="lv-h2">
-              Your next event,
+              Run your studio
               <br />
               <span>on bckup.</span>
             </h2>
-            <p>A short call, and we set everything up for you.</p>
+            <p>A short call, and we set up your studio for you.</p>
             <div className="lv-pill-form">
               <a href="mailto:support@bckup.net">support@bckup.net</a>
               <BookDemoButton source="footer" className="lv-btn lv-btn-dark lv-btn-sm">
