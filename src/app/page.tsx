@@ -40,15 +40,13 @@ export default function Home() {
         </div>
         <div className="lv-hero-copy">
           <h1 className="lv-h1">
-            Your whole studio,
+            Every frame.
             <br />
-            in one place.
+            Safe, shared, yours.
           </h1>
           <p className="lv-lede">
-            bckup turns the hard drives you already own into your
-            studio&apos;s private cloud. And bckup Studio runs everything
-            else: every client, every event and every gallery, from the first
-            frame to the final album.
+            Your own drives become your studio&apos;s private cloud, clients
+            get their galleries the same day, and you just keep shooting.
           </p>
           <div className="lv-actions">
             <BookDemoButton source="hero" className="lv-btn lv-btn-dark">
